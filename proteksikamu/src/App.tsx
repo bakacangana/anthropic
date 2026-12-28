@@ -6,8 +6,10 @@ import { cariProduk, produk } from './data/produk';
 import { Bandingkan } from './halaman/Bandingkan';
 import { Beranda } from './halaman/Beranda';
 import { HalamanProduk } from './halaman/HalamanProduk';
+import { Hitung } from './halaman/Hitung';
 import { Kamus } from './halaman/Kamus';
 import { Kuis } from './halaman/Kuis';
+import { Mitos } from './halaman/Mitos';
 import { TidakAda } from './halaman/TidakAda';
 import { Lambang } from './komponen/Gambar';
 import { TombolWa } from './komponen/Umum';
@@ -39,8 +41,9 @@ export function App() {
         <Tautan to="/" className="merek"><Lambang />proteksikamu</Tautan>
         <nav aria-label="Menu utama">
           <Tautan to="/#produk">Produk</Tautan>
-          <NavLink to="/bandingkan">Bandingkan</NavLink>
+          <NavLink to="/hitung">Hitung</NavLink>
           <NavLink to="/kuis">Kuis</NavLink>
+          <NavLink to="/mitos">Mitos</NavLink>
           <NavLink to="/kamus">Kamus</NavLink>
         </nav>
       </header>
@@ -49,6 +52,8 @@ export function App() {
           <Route path="/" element={<Beranda />} />
           <Route path="/produk/:slug" element={<HalamanProduk />} />
           <Route path="/kuis" element={<Kuis />} />
+          <Route path="/hitung" element={<Hitung />} />
+          <Route path="/mitos" element={<Mitos />} />
           <Route path="/bandingkan" element={<Bandingkan />} />
           <Route path="/kamus" element={<Kamus />} />
           <Route path="*" element={<TidakAda />} />
@@ -61,7 +66,7 @@ export function App() {
           <p>Produk diterbitkan oleh PT Asuransi Allianz Life Indonesia dan PT Asuransi Allianz Life Syariah Indonesia, yang berizin dan diawasi oleh Otoritas Jasa Keuangan.</p>
           <p>Isi situs ini ringkasan untuk belajar, bukan penawaran atau kontrak. Yang mengikat adalah polis. Baca RIPLAY dan syarat lengkap sebelum membeli.</p>
         </div>
-        <nav aria-label="Semua produk"><h2>Produk</h2><ul>{produk.map((x) => <li key={x.slug}><Tautan to={`/produk/${x.slug}`}>{x.nama}</Tautan></li>)}</ul></nav>
+        <nav aria-label="Semua produk"><h2>Produk</h2><ul>{produk.map((x) => <li key={x.slug}><Tautan to={`/produk/${x.slug}`}>{x.nama}</Tautan></li>)}<li><Tautan to="/bandingkan">Bandingkan produk</Tautan></li></ul></nav>
         <div>
           <h2>Layanan resmi Allianz</h2>
           <ul>

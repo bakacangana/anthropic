@@ -4,6 +4,8 @@ import { rekomendasi, pesanKuis, type Jawaban } from './kuis';
 import { nomorWa, tautanWa } from './whatsapp';
 import { cariProduk, produk } from '../data/produk';
 import { sisaSetelah, tagihan } from '../data/tagihan';
+import { mitos } from '../data/mitos';
+import { hitungKeluarga, lamaBertahan } from './hitung';
 import { topik } from '../data/obrolan';
 
 
@@ -129,4 +131,17 @@ it('tagihan contoh menghabiskan tabungan tepat sampai nol', () => {
   expect(sisaSetelah(0)).toBe(50_000_000);
   expect(sisaSetelah(1)).toBe(25_000_000);
   expect(sisaSetelah(tagihan.length)).toBe(0);
+});
+
+describe('hitung keluarga', () => {
+  const dasar = { pengeluaran: 8e6, tabungan: 50e6, asuransi: 0, cicilan: 100e6, tahun: 5 };
+  it('menghitung lama bertahan dan kekurangan', () => {
+    expect(hitungKeluarga(dasar)).toEqual({ butuh: 580e6, punya: 50e6, bulan: 6, kurang: 530e6 });
+  });
+  it('kekurangan tidak pernah minus', () => expect(hitungKeluarga({ ...dasar, asuransi: 3e9 }).kurang).toBe(0));
+  it('menulis lama dengan wajar', () => expect([0, 6, 12, 29].map(lamaBertahan)).toEqual(['Kurang dari sebulan', '6 bulan', '1 tahun', '2 tahun 5 bulan']));
+});
+it('kartu mitos berisi campuran yang adil', () => {
+  expect(mitos).toHaveLength(8);
+  expect(mitos.filter((m) => m.fakta).length).toBeGreaterThanOrEqual(3);
 });

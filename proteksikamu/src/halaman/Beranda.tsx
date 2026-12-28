@@ -40,12 +40,13 @@ export function Beranda() {
       <section className="ajakan">
         <div>
           <h2>Masih bingung mulai dari mana?</h2>
-          <p>Jawab lima pertanyaan singkat. Jawabanmu nggak disimpan.</p>
+          <p>Pilih satu. Semuanya gratis, dan jawabanmu nggak disimpan.</p>
         </div>
-        <div className="baris-tombol">
-          <Tautan className="tombol" to="/kuis">Isi kuis singkat</Tautan>
-          <Tautan className="tombol garis" to="/bandingkan">Bandingkan produk</Tautan>
-        </div>
+        <ul className="ajakan-pilih">
+          <li><Tautan to="/hitung"><strong>Hitung daya tahan keluarga</strong><span>Kalau gajimu berhenti, cukup berapa lama?</span></Tautan></li>
+          <li><Tautan to="/mitos"><strong>Main mitos atau fakta</strong><span>Delapan kartu, geser kiri atau kanan</span></Tautan></li>
+          <li><Tautan to="/kuis"><strong>Isi kuis singkat</strong><span>Lima pertanyaan, lalu lihat yang cocok</span></Tautan></li>
+        </ul>
       </section>
 
       <section className="agen" id="agen" aria-labelledby="judul-agen">
