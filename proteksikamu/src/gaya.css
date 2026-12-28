@@ -326,7 +326,7 @@ thead th { border-top: 0; border-bottom: 8px solid transparent; font-size: 1.125
 .mitos .baris-tombol { justify-content: center; }
 
 .kaki { display: grid; grid-template-columns: 2fr 1fr 1.2fr; gap: 3rem; padding: 4rem var(--tepi) 6.5rem; background: var(--tinta); color: #fff; font-size: 0.9375rem; }
-.kaki > div:first-child { display: grid; gap: 1rem; }
+.kaki > div:first-child { display: grid; gap: 1rem; align-content: start; }
 .kaki h2 { font: 800 1.0625rem/1.4 'Figtree Variable', sans-serif; letter-spacing: 0; margin-bottom: 0.5rem; }
 .kaki li a { display: inline-block; padding: 0.4rem 0; }
 

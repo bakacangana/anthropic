@@ -1,7 +1,6 @@
 import { useEffect, useRef } from 'react';
 import { NavLink, Route, Routes, useLocation } from 'react-router-dom';
 import { MotionConfig } from 'motion/react';
-import { agen } from './data/agen';
 import { cariProduk, produk } from './data/produk';
 import { Bandingkan } from './halaman/Bandingkan';
 import { Beranda } from './halaman/Beranda';
@@ -62,9 +61,7 @@ export function App() {
       <footer className="kaki">
         <div>
           <p className="merek"><Lambang />proteksikamu</p>
-          <p>Situs ini dikelola oleh {agen.nama || 'agen asuransi'} secara pribadi. <strong>Ini bukan situs resmi Allianz Indonesia.</strong></p>
           <p>Produk diterbitkan oleh PT Asuransi Allianz Life Indonesia dan PT Asuransi Allianz Life Syariah Indonesia, yang berizin dan diawasi oleh Otoritas Jasa Keuangan.</p>
-          <p>Isi situs ini ringkasan untuk belajar, bukan penawaran atau kontrak. Yang mengikat adalah polis. Baca RIPLAY dan syarat lengkap sebelum membeli.</p>
         </div>
         <nav aria-label="Semua produk"><h2>Produk</h2><ul>{produk.map((x) => <li key={x.slug}><Tautan to={`/produk/${x.slug}`}>{x.nama}</Tautan></li>)}<li><Tautan to="/bandingkan">Bandingkan produk</Tautan></li></ul></nav>
         <div>
