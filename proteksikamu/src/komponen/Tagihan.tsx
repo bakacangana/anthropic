@@ -5,8 +5,9 @@ import { sisaSetelah, TABUNGAN, tagihan } from '../data/tagihan';
 
 const rp = (n: number) => `Rp${(Math.max(0, Math.round(n / 100_000)) * 100_000).toLocaleString('id-ID')}`;
 const AKHIR = tagihan.length;
+const MIRING = [-2.5, -3, 3, 2.5, -3, 2.5];
 
-/** Setiap gulir mendatangkan satu tagihan, dan cairan kuning (tabungan) surut. Tanpa JavaScript, akhirnya langsung terlihat. */
+/** Setiap gulir mendatangkan satu chat penagih, dan cairan kuning (tabungan) surut. Tanpa JavaScript, akhirnya langsung terlihat. */
 export function Tagihan() {
   const bagian = useRef<HTMLElement>(null);
   const [hidup, setHidup] = useState(false);
@@ -58,10 +59,10 @@ export function Tagihan() {
         </div>
         <ul>
           {tagihan.map((t, i) => (
-            <motion.li key={t.nama} initial={false}
-              animate={i < tiba ? { opacity: 1, y: 0, scale: 1, rotate: i % 2 ? 1.5 : -1.5 } : { opacity: 0, y: -90, scale: 0.8, rotate: i % 2 ? 12 : -12 }}
-              transition={{ type: 'spring', stiffness: 260, damping: 17 }}>
-              <span>{t.nama}</span><strong>-{rp(t.jumlah)}</strong>
+            <motion.li key={t.dari} initial={false}
+              animate={i < tiba ? { opacity: 1, y: 0, scale: 1, rotate: MIRING[i] } : { opacity: 0, y: 50, scale: 0.3, rotate: MIRING[i] * 5 }}
+              transition={{ type: 'spring', stiffness: 300, damping: 16 }}>
+              <b>{t.dari}</b> <span>{t.isi}{t.jumlah > 0 && <strong> Rp{t.jumlah / 1_000_000} juta</strong>}</span>
             </motion.li>
           ))}
         </ul>
