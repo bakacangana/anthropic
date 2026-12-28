@@ -56,7 +56,7 @@ main:focus, h1:focus, h2:focus { outline: none; }
 /* Pembuka */
 .pembuka { display: grid; grid-template-columns: minmax(0, 1.08fr) minmax(0, 1fr); gap: 3rem; padding: 0 var(--tepi); background: var(--lila); overflow: hidden; }
 .pembuka-judul { display: grid; gap: 1.5rem; align-content: center; padding: 2rem 0 5rem; }
-.pembuka-judul p:not(.kecil) { font-size: 1.3125rem; font-weight: 600; max-width: 32ch; }
+.pembuka-judul p { font-size: 1.3125rem; font-weight: 600; max-width: 32ch; }
 .hp { display: flex; flex-direction: column; width: min(31rem, 100%); height: min(44rem, calc(100svh - 11.5rem)); min-height: 34rem; margin: 0 0 -1.5rem; background: var(--krem); border: 4px solid var(--tinta); border-radius: 2.5rem; overflow: hidden; }
 .hp-atas { display: flex; align-items: center; gap: 0.8rem; padding: 0.9rem 1.5rem; background: var(--tomat); border-bottom: 4px solid var(--tinta); font-weight: 800; font-size: 1.125rem; }
 .hp-isi { flex: 1; min-height: 0; overflow-y: auto; display: grid; align-content: start; gap: 0.7rem; padding: 1.25rem; overscroll-behavior: contain; }
@@ -333,8 +333,7 @@ thead th { border-top: 0; border-bottom: 8px solid transparent; font-size: 1.125
 @media (max-width: 860px) {
   .pembuka { grid-template-columns: minmax(0, 1fr); gap: 1.25rem; }
   .pembuka-judul { padding: 0.75rem 0 0; gap: 0.75rem; }
-  .pembuka-judul p:not(.kecil) { font-size: 1.0625rem; max-width: none; }
-  .pembuka-judul .kecil { font-size: 0.8125rem; }
+  .pembuka-judul p { font-size: 1.0625rem; max-width: none; }
   .hp { min-height: 0; height: min(36rem, calc(100svh - 5rem)); border-radius: 2rem; }
   .hp-atas { padding: 0.6rem 1.1rem; }
   .hp-isi { padding: 0.9rem; gap: 0.55rem; }
@@ -352,11 +351,10 @@ thead th { border-top: 0; border-bottom: 8px solid transparent; font-size: 1.125
   .mitos h1 { font-size: clamp(2rem, 9.6vw, 3.5rem); }
   .tumpukan { height: min(22rem, 43svh); margin: 3.6rem 0 0.9rem; }
   .tumpukan > .oren { width: 5.2rem; }
-  .hp-luar { padding-top: 1.5rem; }
-  .oren-duduk { top: -3.6rem; left: 0; right: 0.75rem; height: 5.6rem; flex-direction: row-reverse; gap: 0.5rem; }
+  .hp-luar { padding-top: 4.4rem; }
+  .oren-duduk { top: -0.7rem; left: 0; right: 0.75rem; height: 5.6rem; flex-direction: row-reverse; gap: 0.5rem; }
   .oren-duduk button { width: 5.9rem; }
   .oren-duduk .balon { font-size: 0.9375rem; padding: 0.5rem 0.9rem; border-radius: 1.2rem 1.2rem 0.3rem 1.2rem; transform-origin: 100% 100%; }
-  .pembuka-judul .kecil { max-width: 66%; }
   .oren-apung { display: none; }
   .saldo { position: relative; width: 100%; }
   .oren-saldo { display: block; position: absolute; right: 0; bottom: -0.4rem; width: 5rem; }

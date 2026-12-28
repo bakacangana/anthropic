@@ -13,7 +13,6 @@ export function Beranda() {
         <div className="pembuka-judul">
           <h1 className="loncat">{['Amit-amit', 'sih,', 'tapi', 'kalau', 'kejadian?'].map((k, i) => <span key={k}><span style={{ '--i': i } as never}>{k}</span>{' '}</span>)}</h1>
           <p>Asuransi dijelasin kayak lagi chat sama teman. Pilih balasannya, lihat ujungnya.</p>
-          <p className="kecil">Situs pribadi agen asuransi, bukan situs resmi Allianz. Ceritanya hanya contoh.</p>
         </div>
         <Obrolan />
       </section>
