@@ -8,7 +8,7 @@
 
 **Isi yang disetujui**
 1. Pembuka: obrolan "Grup Keluarga". Pilih kekhawatiran, dapat penjelasan, tanya lanjutan, produk, dan tombol WhatsApp.
-2. Rekap umur 20 sampai 65: tanggungan, pertanyaan, dan produk yang masih menerima umur itu.
+2. Daftar lima produk seperti kotak masuk chat.
 3. Lima halaman produk: manfaat, simulasi dari contoh resmi, biaya, pengecualian, tanya jawab.
 4. Kuis, perbandingan, kamus istilah.
 5. Profil agen dan tombol konsultasi yang selalu terlihat, dengan pesan WhatsApp terisi otomatis.
@@ -17,4 +17,4 @@
 
 **Aturan isi.** Sumber data: `docs/data/produk-allianz.md`. Persentase Hasanah Cash dan santunan meninggal Plan Lite tidak ditayangkan. Tanpa logo Allianz sebelum ada izin.
 
-**Visual (diganti setelah umpan balik pengguna).** Tema payung ditolak. Tema sekarang: chat keluarga, "Amit-amit sih, tapi kalau kejadian?". Lila, tomat, kuning, tinta ungu; judul Bagel Fat One, teks Figtree. Rekap umur memakai hijau, kuning, dan oranye. Balon chat dipakai lagi di halaman produk, tanya jawab, dan kuis. Penjelasan asuransi selalu dari "proteksikamu", bukan tokoh keluarga.
+**Visual (diganti setelah umpan balik pengguna).** Tema payung ditolak. Tema sekarang: chat keluarga, "Amit-amit sih, tapi kalau kejadian?". Lila, tomat, kuning, tinta ungu; judul Bagel Fat One, teks Figtree. Hanya konsep ini yang dipakai; rekap umur dicabut atas permintaan pengguna. Semua halaman memakai palet yang sama, warna produk hanya di foto profilnya. Balon chat dipakai lagi di halaman produk, tanya jawab, dan kuis. Penjelasan asuransi selalu dari "proteksikamu", bukan tokoh keluarga.

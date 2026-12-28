@@ -2,7 +2,6 @@ import { useEffect, useRef, useState } from 'react';
 import { Link, useParams } from 'react-router-dom';
 import { motion, useScroll } from 'motion/react';
 import { cariProduk, produk } from '../data/produk';
-import { warna } from '../data/warna';
 import { Avatar } from '../komponen/Gambar';
 import { Simulasi } from '../komponen/Simulasi';
 import { TombolWa } from '../komponen/Umum';
@@ -20,7 +19,6 @@ export function HalamanProduk() {
 
 function Isi({ slug }: { slug: string }) {
   const p = cariProduk(slug)!;
-  const w = warna[p.slug];
   const { scrollYProgress } = useScroll();
   const [aktif, setAktif] = useState<string>('');
   const lain = produk.filter((x) => x.slug !== p.slug);
@@ -42,7 +40,7 @@ function Isi({ slug }: { slug: string }) {
   }, []);
 
   return (
-    <article className="produk" style={{ '--w': w.tua, '--tua': w.tua, '--muda': w.muda, '--dasar': w.dasar, '--t': '#fff' } as never}>
+    <article className="produk" style={{ '--w': '#c22f10', '--tua': '#c22f10', '--muda': 'var(--lila-muda)', '--dasar': 'var(--lila)', '--t': '#fff' } as never}>
       <motion.div className="kemajuan" style={{ scaleX: scrollYProgress }} aria-hidden="true" />
       <header className="produk-kepala">
         <div>

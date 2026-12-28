@@ -13,6 +13,6 @@ await mkdir('dist-demo', { recursive: true });
 await writeFile('dist-demo/index.html', `<!DOCTYPE html>
 <html lang="id"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Demo proteksikamu.id</title>
-<meta name="claude:search" content="Demo situs edukasi asuransi berbahasa Indonesia yang dikelola agen pribadi, bukan situs resmi perusahaan asuransi. Pengunjung membalas chat keluarga, menggeser umur untuk melihat rekap hidup, lalu membaca produk, mencoba simulasi, kuis, perbandingan, dan kamus istilah.">
+<meta name="claude:search" content="Demo situs edukasi asuransi berbahasa Indonesia yang dikelola agen pribadi, bukan situs resmi perusahaan asuransi. Pengunjung membalas chat keluarga, lalu membaca produk, mencoba simulasi, kuis, perbandingan, dan kamus istilah.">
 <style>${css}</style></head><body><div id="root"></div><script type="module">${js}</script></body></html>
 `);

@@ -4,7 +4,7 @@ import { rekomendasi, pesanKuis, type Jawaban } from './kuis';
 import { nomorWa, tautanWa } from './whatsapp';
 import { cariProduk, produk } from '../data/produk';
 import { topik } from '../data/obrolan';
-import { indeksTahap, produkTerbuka } from './rekap';
+
 
 describe('Future Income', () => {
   it('cocok dengan contoh RIPLAY 15 tahun', () => {
@@ -108,17 +108,6 @@ describe('data produk', () => {
     }
     const hasanah = JSON.stringify(produk.find((p) => p.slug === 'allisya-ci-hasanah'));
     expect(hasanah).not.toMatch(/Hasanah Cash[^.]*\d+%/);
-  });
-});
-
-describe('rekap umur', () => {
-  it('berganti tahap tepat di batasnya', () => {
-    expect([20, 27, 28, 36, 45, 46, 54, 55, 65].map(indeksTahap)).toEqual([0, 0, 1, 2, 2, 3, 3, 4, 4]);
-  });
-  it('menghitung produk yang masih terbuka dari usia masuk', () => {
-    expect(produkTerbuka(49)).toHaveLength(5);
-    expect(produkTerbuka(60)).toHaveLength(5);
-    expect(produkTerbuka(61).map((p) => p.slug)).toEqual(['preferred-medical', 'smartlink-protection-life', 'future-income']);
   });
 });
 

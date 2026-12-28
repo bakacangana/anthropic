@@ -11,4 +11,4 @@ Identitas agen diisi di `src/data/agen.ts`. Selama nama, nomor WhatsApp, atau li
 
 Isi produk ada di `src/data/produk.ts`, bersumber dari `../docs/data/produk-allianz.md`.
 
-Isi obrolan ada di `src/data/obrolan.ts`, isi rekap umur di `src/lib/rekap.ts`.
+Isi obrolan ada di `src/data/obrolan.ts`.

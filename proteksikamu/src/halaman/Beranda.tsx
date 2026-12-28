@@ -3,7 +3,6 @@ import { agen } from '../data/agen';
 import { produk } from '../data/produk';
 import { Avatar } from '../komponen/Gambar';
 import { Obrolan } from '../komponen/Obrolan';
-import { Rekap } from '../komponen/Rekap';
 import { TombolWa } from '../komponen/Umum';
 
 export function Beranda() {
@@ -17,8 +16,6 @@ export function Beranda() {
         </div>
         <Obrolan />
       </section>
-
-      <Rekap />
 
       <section className="inbox" id="produk" aria-labelledby="judul-produk">
         <div>
