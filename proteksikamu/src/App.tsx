@@ -13,6 +13,7 @@ import { TidakAda } from './halaman/TidakAda';
 import { Lambang } from './komponen/Gambar';
 import { TombolWa } from './komponen/Umum';
 import { meta } from './meta';
+import { catatHalaman } from './lib/catat';
 import { Tautan, tandaiSiap } from './lib/pindah';
 
 export function App() {
@@ -31,6 +32,8 @@ export function App() {
     pertama.current = false;
     tandaiSiap();
   }, [pathname, hash]);
+
+  useEffect(() => catatHalaman(pathname), [pathname]);
 
   const p = cariProduk(pathname.split('/')[2]);
   return (

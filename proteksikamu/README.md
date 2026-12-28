@@ -14,3 +14,15 @@ Isi produk ada di `src/data/produk.ts`, bersumber dari `../docs/data/produk-alli
 Isi obrolan ada di `src/data/obrolan.ts`.
 
 Halaman `/hitung` memakai rumus di `src/lib/hitung.ts`. Kartu `/mitos` ada di `src/data/mitos.ts`, gambar Story dibuat di `src/lib/gambar.ts`.
+
+## Dashboard admin
+
+Alamatnya `/admin`. Situs mencatat kunjungan lewat `api/catat.js` ke PostgreSQL, dan dashboard membacanya lewat `api/statistik.js` dan `api/langsung.js`. Logikanya ada di `server/`, tampilannya di `src/admin/`.
+
+Menyiapkannya:
+
+1. Buat database PostgreSQL, lalu isi `DATABASE_URL`. Tabel dibuat sendiri saat pertama dipakai.
+2. Jalankan `npm run sandi`, ketik kata sandi admin, lalu isi `ADMIN_SANDI` dan `ADMIN_RAHASIA` dengan hasilnya.
+3. Di komputer sendiri, ketiganya ditulis di `.env` (contohnya `.env.contoh`). Di hosting, tulis di pengaturan environment variables.
+
+Yang dicatat: halaman, asal, kota, jenis perangkat, lama baca, dan fitur yang dipakai. Alamat IP tidak disimpan, tidak ada cookie untuk pengunjung, dan kode pengunjung berganti tiap hari. Nilai yang boleh dicatat dibatasi oleh `server/aturan.js`. Kalau menambah halaman, tambahkan juga di sana.

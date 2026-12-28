@@ -1,8 +1,9 @@
-import { useEffect, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { motion, useSpring, useTransform } from 'motion/react';
 import { hitungKeluarga, lamaBertahan, type Keluarga } from '../lib/hitung';
 import { rupiahRingkas } from '../lib/simulasi';
 import { TombolWa } from '../komponen/Umum';
+import { catat } from '../lib/catat';
 import { Tautan } from '../lib/pindah';
 
 const JT = 1_000_000;
@@ -18,6 +19,9 @@ const KOTAK = 36;
 export function Hitung() {
   const [d, setD] = useState<Keluarga>({ pengeluaran: 8 * JT, tabungan: 50 * JT, asuransi: 0, cicilan: 100 * JT, tahun: 5 });
   const h = hitungKeluarga(d);
+  // Yang dicatat hanya bahwa kalkulator dipakai, bukan angkanya.
+  const sudah = useRef(false);
+  const pakai = () => { if (!sudah.current) catat('hitung'); sudah.current = true; };
   const tulis = (k: keyof Keluarga) => (k === 'tahun' ? `${d.tahun} tahun` : rupiahRingkas(d[k]));
   const kurang = useSpring(h.kurang, { stiffness: 140, damping: 22 });
   const angka = useTransform(kurang, (n) => rupiahRingkas(Math.max(0, Math.round(n / JT)) * JT));
@@ -32,7 +36,7 @@ export function Hitung() {
           {ISIAN.map((x) => (
             <label key={x.k} className="geser">
               <span>{x.label}<strong>{tulis(x.k)}</strong></span>
-              <input type="range" min={x.min} max={x.max} step={x.step} value={d[x.k]} aria-valuetext={tulis(x.k)} onChange={(e) => setD({ ...d, [x.k]: +e.target.value })} />
+              <input type="range" min={x.min} max={x.max} step={x.step} value={d[x.k]} aria-valuetext={tulis(x.k)} onChange={(e) => { pakai(); setD({ ...d, [x.k]: +e.target.value }); }} />
             </label>
           ))}
         </div>

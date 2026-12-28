@@ -2,6 +2,7 @@ import { useEffect, useRef, useState } from 'react';
 import { AnimatePresence, motion, useMotionValue, useTransform } from 'motion/react';
 import { komentar, mitos } from '../data/mitos';
 import { kartuSkor } from '../lib/gambar';
+import { catat } from '../lib/catat';
 import { Oren } from '../komponen/Oren';
 import { TombolWa } from '../komponen/Umum';
 
@@ -12,6 +13,7 @@ export function Mitos() {
   const lanjut = useRef<HTMLButtonElement>(null);
   const selesai = ke === mitos.length;
   const m = mitos[ke];
+  useEffect(() => { if (selesai) catat('mitos', String(skor)); }, [selesai]);
 
   const pilih = (fakta: boolean) => {
     if (jawab !== null) return;

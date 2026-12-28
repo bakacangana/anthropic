@@ -6,6 +6,7 @@ import { sebutan, type Khawatir } from '../lib/kuis';
 import { Avatar, Lambang } from './Gambar';
 import { OrenBicara } from './Oren';
 import { TombolWa } from './Umum';
+import { catat } from '../lib/catat';
 import { Tautan } from '../lib/pindah';
 
 const semuaTopik = Object.keys(topik) as Khawatir[];
@@ -56,6 +57,7 @@ export function Obrolan() {
   const mulai = (k: Khawatir) => {
     const x = topik[k];
     setPilih(k);
+    catat('topik', k);
     setSudah([]);
     kirim(x.label, x.buka.map((isi, i) => ({ dari: 'proteksikamu', isi, kartu: i === x.buka.length - 1 ? x.slug : undefined })));
   };

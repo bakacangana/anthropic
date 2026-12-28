@@ -2,3 +2,6 @@ node_modules
 dist
 dist-ssr
 dist-demo
+.env
+.env.*
+!.env.contoh

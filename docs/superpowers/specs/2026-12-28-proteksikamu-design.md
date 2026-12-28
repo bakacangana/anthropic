@@ -24,3 +24,5 @@
 **Fitur tambahan.** `/hitung`: berapa lama keluarga bertahan tanpa gaji, hitungan kasar tanpa inflasi. `/mitos`: delapan kartu geser, skor bisa dibagikan sebagai gambar Story. Semuanya dihitung di perangkat pengunjung.
 
 **Tokoh.** Oren, kucing oren nekat (`src/komponen/Oren.tsx`), satu-satunya tokoh. Ada di beranda, cerita tagihan, permainan mitos, gambar Story, dan halaman tidak ditemukan. Tidak dipasang di halaman produk. Saat topik sakit berat atau meninggal ia tenang dan tidak bercanda.
+
+**Dashboard admin.** Di `/admin`, terpisah dari berkas situs publik. Tiga layar: Ringkasan, Isi situs, Pengunjung, dengan rentang hari ini, 7, 30, dan 90 hari. Oren berdiri di atas grafik kunjungan dan memberi catatan dari data. Login satu kata sandi (scrypt), sesi 7 hari, lima percobaan per 15 menit. Pencatatan tanpa cookie dan tanpa menyimpan IP. Data tersimpan di PostgreSQL standar, hosting belum dipilih.

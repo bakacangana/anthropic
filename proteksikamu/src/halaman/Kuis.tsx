@@ -4,6 +4,7 @@ import { cariProduk } from '../data/produk';
 import { warna } from '../data/warna';
 import { pesanKuis, rekomendasi, type Jawaban } from '../lib/kuis';
 import { TombolWa } from '../komponen/Umum';
+import { catat } from '../lib/catat';
 import { Tautan } from '../lib/pindah';
 
 const SOAL: { kunci: keyof Jawaban; tanya: string; opsi: [string, string][] }[] = [
@@ -25,6 +26,8 @@ export function Kuis() {
   const j = jawab as Jawaban;
   const h = selesai ? rekomendasi(j) : null;
   const s = SOAL[ke];
+  const hasil = h && (h.utama ?? 'lainnya');
+  useEffect(() => { if (hasil) catat('kuis', hasil); }, [hasil]);
 
   return (
     <section className="sempit kuis">
