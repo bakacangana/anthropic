@@ -1,5 +1,5 @@
 import { useEffect, useRef } from 'react';
-import { Link, NavLink, Route, Routes, useLocation } from 'react-router-dom';
+import { NavLink, Route, Routes, useLocation } from 'react-router-dom';
 import { MotionConfig } from 'motion/react';
 import { agen } from './data/agen';
 import { cariProduk, produk } from './data/produk';
@@ -12,6 +12,7 @@ import { TidakAda } from './halaman/TidakAda';
 import { Lambang } from './komponen/Gambar';
 import { TombolWa } from './komponen/Umum';
 import { meta } from './meta';
+import { Tautan, tandaiSiap } from './lib/pindah';
 
 export function App() {
   const { pathname, hash } = useLocation();
@@ -20,12 +21,14 @@ export function App() {
 
   useEffect(() => {
     document.title = meta(pathname).judul;
-    if (hash) document.getElementById(hash.slice(1))?.scrollIntoView();
+    // Tunggu satu bingkai: cerita gulir di beranda baru memanjang setelah terpasang.
+    if (hash) requestAnimationFrame(() => document.getElementById(hash.slice(1))?.scrollIntoView());
     else if (!pertama.current) {
-      window.scrollTo(0, 0);
+      window.scrollTo({ top: 0, behavior: 'instant' });
       utama.current?.focus({ preventScroll: true });
     }
     pertama.current = false;
+    tandaiSiap();
   }, [pathname, hash]);
 
   const p = cariProduk(pathname.split('/')[2]);
@@ -33,9 +36,9 @@ export function App() {
     <MotionConfig reducedMotion="user">
       <a className="lompat" href="#utama">Langsung ke isi</a>
       <header className="kepala">
-        <Link to="/" className="merek"><Lambang />proteksikamu</Link>
+        <Tautan to="/" className="merek"><Lambang />proteksikamu</Tautan>
         <nav aria-label="Menu utama">
-          <Link to="/#produk">Produk</Link>
+          <Tautan to="/#produk">Produk</Tautan>
           <NavLink to="/bandingkan">Bandingkan</NavLink>
           <NavLink to="/kuis">Kuis</NavLink>
           <NavLink to="/kamus">Kamus</NavLink>
@@ -58,7 +61,7 @@ export function App() {
           <p>Produk diterbitkan oleh PT Asuransi Allianz Life Indonesia dan PT Asuransi Allianz Life Syariah Indonesia, yang berizin dan diawasi oleh Otoritas Jasa Keuangan.</p>
           <p>Isi situs ini ringkasan untuk belajar, bukan penawaran atau kontrak. Yang mengikat adalah polis. Baca RIPLAY dan syarat lengkap sebelum membeli.</p>
         </div>
-        <nav aria-label="Semua produk"><h2>Produk</h2><ul>{produk.map((x) => <li key={x.slug}><Link to={`/produk/${x.slug}`}>{x.nama}</Link></li>)}</ul></nav>
+        <nav aria-label="Semua produk"><h2>Produk</h2><ul>{produk.map((x) => <li key={x.slug}><Tautan to={`/produk/${x.slug}`}>{x.nama}</Tautan></li>)}</ul></nav>
         <div>
           <h2>Layanan resmi Allianz</h2>
           <ul>

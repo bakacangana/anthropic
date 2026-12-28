@@ -6,9 +6,9 @@ const TINTA = '#20124d';
 
 export function Lambang() {
   return (
-    <svg viewBox="0 0 44 44" width="36" height="36" aria-hidden="true">
+    <svg viewBox="0 0 44 44" width="36" height="36" className="lambang" aria-hidden="true">
       <path d="M22 3a19 18 0 1 1-9 34L4 40l2.500-9A18 18 0 0 1 22 3Z" fill="#ffe14d" stroke={TINTA} strokeWidth="3" strokeLinejoin="round" />
-      <circle cx="16" cy="18" r="2.800" fill={TINTA} /><circle cx="28" cy="18" r="2.800" fill={TINTA} />
+      <g className="kedip"><circle cx="16" cy="18" r="2.800" fill={TINTA} /><circle cx="28" cy="18" r="2.800" fill={TINTA} /></g>
       <path d="M14 25q8 8 16 0" fill="none" stroke={TINTA} strokeWidth="3" strokeLinecap="round" />
     </svg>
   );

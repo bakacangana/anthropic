@@ -1,11 +1,11 @@
 import { useEffect, useRef, useState } from 'react';
-import { Link } from 'react-router-dom';
-import { motion, useReducedMotion } from 'motion/react';
+import { motion, useMotionValue, useReducedMotion, useSpring } from 'motion/react';
 import { pembuka, topik, type Pesan } from '../data/obrolan';
 import { cariProduk } from '../data/produk';
 import { sebutan, type Khawatir } from '../lib/kuis';
 import { Avatar, Lambang } from './Gambar';
 import { TombolWa } from './Umum';
+import { Tautan } from '../lib/pindah';
 
 const semuaTopik = Object.keys(topik) as Khawatir[];
 
@@ -17,6 +17,21 @@ export function Obrolan() {
   const kotak = useRef<HTMLDivElement>(null);
   const diam = useReducedMotion();
   const t = pilih && topik[pilih];
+
+  // HP sedikit menoleh ke arah kursor. Layar sentuh tidak punya kursor, jadi diam.
+  const lereng = { stiffness: 120, damping: 16 };
+  const x = useMotionValue(0), y = useMotionValue(0);
+  const rotateY = useSpring(x, lereng), rotateX = useSpring(y, lereng);
+  useEffect(() => {
+    if (diam || !matchMedia('(hover: hover) and (pointer: fine)').matches) return;
+    const ikut = (e: PointerEvent) => {
+      const dekat = window.scrollY < window.innerHeight;
+      x.set(dekat ? (e.clientX / window.innerWidth - 0.5) * 16 : 0);
+      y.set(dekat ? (0.5 - e.clientY / window.innerHeight) * 10 : 0);
+    };
+    window.addEventListener('pointermove', ikut, { passive: true });
+    return () => window.removeEventListener('pointermove', ikut);
+  }, [diam, x, y]);
 
   // Pesan balasan muncul satu per satu, didahului tanda sedang mengetik.
   useEffect(() => {
@@ -45,19 +60,19 @@ export function Obrolan() {
   };
 
   return (
-    <motion.div className="hp" initial={false} animate={{ rotate: pilih ? 0 : 2.5 }} transition={{ type: 'spring', stiffness: 120, damping: 14 }}>
+    <motion.div className="hp" style={{ rotateX, rotateY, transformPerspective: 1100 }} initial={false} animate={{ rotate: pilih ? 0 : 2.5 }} transition={{ type: 'spring', stiffness: 120, damping: 14 }}>
       <div className="hp-atas"><Lambang /><span>Grup Keluarga</span></div>
       <div className="hp-isi" ref={kotak} tabIndex={0} role="log" aria-label="Obrolan contoh Grup Keluarga">
         {pesan.map((p, i) => (
-          <motion.div key={i} className={`balon ${p.dari === 'aku' ? 'aku' : ''} ${p.dari === 'proteksikamu' ? 'kami' : ''}`}
+          <motion.div key={i} className={`balon ${p.dari === 'aku' ? 'aku' : ''} ${p.dari === 'proteksikamu' ? 'kami' : ''} ${i < pembuka.length ? 'sapa' : ''}`}
             initial={i < pembuka.length ? false : { opacity: 0, scale: 0.8, y: 10 }} animate={{ opacity: 1, scale: 1, y: 0 }}
-            style={{ originX: p.dari === 'aku' ? 1 : 0, originY: 1 }} transition={{ type: 'spring', stiffness: 380, damping: 26 }}>
+            style={{ originX: p.dari === 'aku' ? 1 : 0, originY: 1, '--i': i } as never} transition={{ type: 'spring', stiffness: 380, damping: 26 }}>
             {p.dari !== 'aku' && p.dari !== pesan[i - 1]?.dari && <b>{p.dari}</b>}
             <p>{p.isi}</p>
             {p.kartu && (
-              <Link className="balon-kartu" to={`/produk/${p.kartu}`}>
+              <Tautan className="balon-kartu" to={`/produk/${p.kartu}`}>
                 <Avatar slug={p.kartu} /><span>Pelajari {cariProduk(p.kartu)!.nama}</span>
-              </Link>
+              </Tautan>
             )}
           </motion.div>
         ))}

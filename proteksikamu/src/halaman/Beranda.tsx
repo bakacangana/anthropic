@@ -1,21 +1,24 @@
-import { Link } from 'react-router-dom';
 import { agen } from '../data/agen';
 import { produk } from '../data/produk';
 import { Avatar } from '../komponen/Gambar';
 import { Obrolan } from '../komponen/Obrolan';
+import { Tagihan } from '../komponen/Tagihan';
 import { TombolWa } from '../komponen/Umum';
+import { Tautan } from '../lib/pindah';
 
 export function Beranda() {
   return (
     <>
       <section className="pembuka">
         <div className="pembuka-judul">
-          <h1><span className="utuh">Amit-amit</span> sih, tapi kalau kejadian?</h1>
+          <h1 className="loncat">{['Amit-amit', 'sih,', 'tapi', 'kalau', 'kejadian?'].map((k, i) => <span key={k}><span style={{ '--i': i } as never}>{k}</span>{' '}</span>)}</h1>
           <p>Asuransi dijelasin kayak lagi chat sama teman. Pilih balasannya, lihat ujungnya.</p>
           <p className="kecil">Situs pribadi agen asuransi, bukan situs resmi Allianz. Ceritanya hanya contoh.</p>
         </div>
         <Obrolan />
       </section>
+
+      <Tagihan />
 
       <section className="inbox" id="produk" aria-labelledby="judul-produk">
         <div>
@@ -25,10 +28,10 @@ export function Beranda() {
         <ul>
           {produk.map((p) => (
             <li key={p.slug}>
-              <Link to={`/produk/${p.slug}`}>
+              <Tautan to={`/produk/${p.slug}`}>
                 <Avatar slug={p.slug} />
                 <span><strong>{p.untuk}</strong><span>{p.janji}</span><small>{p.nama}, {p.jenis.charAt(0).toLowerCase() + p.jenis.slice(1)}</small></span>
-              </Link>
+              </Tautan>
             </li>
           ))}
         </ul>
@@ -40,8 +43,8 @@ export function Beranda() {
           <p>Jawab lima pertanyaan singkat. Jawabanmu nggak disimpan.</p>
         </div>
         <div className="baris-tombol">
-          <Link className="tombol" to="/kuis">Isi kuis singkat</Link>
-          <Link className="tombol garis" to="/bandingkan">Bandingkan produk</Link>
+          <Tautan className="tombol" to="/kuis">Isi kuis singkat</Tautan>
+          <Tautan className="tombol garis" to="/bandingkan">Bandingkan produk</Tautan>
         </div>
       </section>
 

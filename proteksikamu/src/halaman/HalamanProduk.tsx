@@ -1,11 +1,12 @@
 import { useEffect, useRef, useState } from 'react';
-import { Link, useParams } from 'react-router-dom';
+import { useParams } from 'react-router-dom';
 import { motion, useScroll } from 'motion/react';
 import { cariProduk, produk } from '../data/produk';
 import { Avatar } from '../komponen/Gambar';
 import { Simulasi } from '../komponen/Simulasi';
 import { TombolWa } from '../komponen/Umum';
 import { TidakAda } from './TidakAda';
+import { Tautan } from '../lib/pindah';
 
 const BAGIAN = [
   ['cocok', 'Cocok untuk siapa'], ['manfaat', 'Manfaat'], ['simulasi', 'Simulasi'],
@@ -51,8 +52,8 @@ function Isi({ slug }: { slug: string }) {
         </div>
         <motion.div initial={{ rotate: -4 }} animate={{ rotate: 2 }} transition={{ type: 'spring', stiffness: 90, damping: 9 }} className="produk-chat">
           <Avatar slug={p.slug} />
-          <p className="balon aku">Ini buat apa sih?</p>
-          <p className="balon kami">{p.ringkas}</p>
+          <div className="balon aku sapa" style={{ '--i': 0 } as never}><p>Ini buat apa sih?</p></div>
+          <div className="balon kami sapa" style={{ '--i': 1 } as never}><p>{p.ringkas}</p></div>
         </motion.div>
       </header>
       <div className="produk-badan">
@@ -91,7 +92,7 @@ function Isi({ slug }: { slug: string }) {
           </aside>
           <nav className="lain" aria-label="Produk lain">
             <h2>Lihat produk lainnya</h2>
-            <ul>{lain.map((x) => <li key={x.slug}><Link to={`/produk/${x.slug}`}><Avatar slug={x.slug} /><span><strong>{x.untuk}</strong><small>{x.nama}</small></span></Link></li>)}</ul>
+            <ul>{lain.map((x) => <li key={x.slug}><Tautan to={`/produk/${x.slug}`}><Avatar slug={x.slug} /><span><strong>{x.untuk}</strong><small>{x.nama}</small></span></Tautan></li>)}</ul>
           </nav>
         </div>
       </div>

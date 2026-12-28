@@ -1,7 +1,7 @@
 import { useState } from 'react';
-import { Link } from 'react-router-dom';
 import { produk, type Produk, type Slug } from '../data/produk';
 import { warna } from '../data/warna';
+import { Tautan } from '../lib/pindah';
 
 const BARIS: [string, (p: Produk) => string][] = [
   ['Jenis', (p) => p.jenis], ['Prinsip', (p) => p.prinsip], ['Usia masuk', (p) => p.banding.usia],
@@ -32,7 +32,7 @@ export function Bandingkan() {
       </fieldset>
       <div className="gulir" tabIndex={0} role="region" aria-label="Tabel perbandingan">
         <table style={{ '--n': tampil.length } as never}>
-          <thead><tr><th scope="col">Hal</th>{tampil.map((p) => <th key={p.slug} scope="col" style={{ borderColor: warna[p.slug].dasar }}><Link to={`/produk/${p.slug}`}>{p.nama}</Link></th>)}</tr></thead>
+          <thead><tr><th scope="col">Hal</th>{tampil.map((p) => <th key={p.slug} scope="col" style={{ borderColor: warna[p.slug].dasar }}><Tautan to={`/produk/${p.slug}`}>{p.nama}</Tautan></th>)}</tr></thead>
           <tbody>{BARIS.map(([nama, isi]) => <tr key={nama}><th scope="row">{nama}</th>{tampil.map((p) => <td key={p.slug}>{isi(p)}</td>)}</tr>)}</tbody>
         </table>
       </div>

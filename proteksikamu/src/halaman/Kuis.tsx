@@ -1,10 +1,10 @@
 import { useEffect, useRef, useState } from 'react';
-import { Link } from 'react-router-dom';
 import { AnimatePresence, motion } from 'motion/react';
 import { cariProduk } from '../data/produk';
 import { warna } from '../data/warna';
 import { pesanKuis, rekomendasi, type Jawaban } from '../lib/kuis';
 import { TombolWa } from '../komponen/Umum';
+import { Tautan } from '../lib/pindah';
 
 const SOAL: { kunci: keyof Jawaban; tanya: string; opsi: [string, string][] }[] = [
   { kunci: 'khawatir', tanya: 'Apa yang paling kamu pikirkan?', opsi: [['sakit', 'Biaya rumah sakit'], ['kritis', 'Sakit berat dan tidak bisa bekerja'], ['meninggal', 'Keluarga bila saya tiada'], ['dana', 'Dana masa depan']] },
@@ -51,9 +51,9 @@ export function Kuis() {
               {[h.utama, h.pendamping].filter((x) => x !== null).map((slug, i) => {
                 const p = cariProduk(slug)!;
                 return (
-                  <Link key={slug} to={`/produk/${slug}`} className="kuis-produk" style={{ '--w': warna[slug].dasar } as never}>
+                  <Tautan key={slug} to={`/produk/${slug}`} className="kuis-produk" style={{ '--w': warna[slug].dasar } as never}>
                     <strong>{p.nama}</strong><span>{i === 0 ? p.ringkas : `Pertimbangkan juga. ${p.ringkas}`}</span>
-                  </Link>
+                  </Tautan>
                 );
               })}
               {h.catatan.length > 0 && <ul className="ingat">{h.catatan.map((c) => <li key={c}>{c}</li>)}</ul>}

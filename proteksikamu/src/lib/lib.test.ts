@@ -3,6 +3,7 @@ import { arusFutureIncome, bagiTagihan, biayaAkuisisi, rupiah, rupiahRingkas } f
 import { rekomendasi, pesanKuis, type Jawaban } from './kuis';
 import { nomorWa, tautanWa } from './whatsapp';
 import { cariProduk, produk } from '../data/produk';
+import { sisaSetelah, tagihan } from '../data/tagihan';
 import { topik } from '../data/obrolan';
 
 
@@ -122,4 +123,10 @@ describe('obrolan', () => {
   it('angka contoh sama dengan perhitungan', () => {
     expect(topik.dana.buka.join(' ')).toContain(rupiahRingkas(arusFutureIncome(15, 20_000_000).totalTerima));
   });
+});
+
+it('tagihan contoh menghabiskan tabungan tepat sampai nol', () => {
+  expect(sisaSetelah(0)).toBe(50_000_000);
+  expect(sisaSetelah(1)).toBe(25_000_000);
+  expect(sisaSetelah(tagihan.length)).toBe(0);
 });

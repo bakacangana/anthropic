@@ -18,3 +18,5 @@
 **Aturan isi.** Sumber data: `docs/data/produk-allianz.md`. Persentase Hasanah Cash dan santunan meninggal Plan Lite tidak ditayangkan. Tanpa logo Allianz sebelum ada izin.
 
 **Visual (diganti setelah umpan balik pengguna).** Tema payung ditolak. Tema sekarang: chat keluarga, "Amit-amit sih, tapi kalau kejadian?". Lila, tomat, kuning, tinta ungu; judul Bagel Fat One, teks Figtree. Hanya konsep ini yang dipakai; rekap umur dicabut atas permintaan pengguna. Semua halaman memakai palet yang sama, warna produk hanya di foto profilnya. Balon chat dipakai lagi di halaman produk, tanya jawab, dan kuis. Penjelasan asuransi selalu dari "proteksikamu", bukan tokoh keluarga.
+
+**Gerak.** Chat pembuka mengetik sendiri; HP menoleh ke kursor; cerita gulir "Tagihan nggak nunggu kamu sembuh" (angka contoh di `src/data/tagihan.ts`); foto profil produk terbang ke halaman produk. Semua berhenti bila pengunjung memilih gerak minimal, dan isi tetap terbaca tanpa JavaScript.
