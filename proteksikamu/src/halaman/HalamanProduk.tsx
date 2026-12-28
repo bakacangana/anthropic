@@ -3,7 +3,7 @@ import { Link, useParams } from 'react-router-dom';
 import { motion, useScroll } from 'motion/react';
 import { cariProduk, produk } from '../data/produk';
 import { warna } from '../data/warna';
-import { PayungAtas } from '../komponen/Payung';
+import { Avatar } from '../komponen/Gambar';
 import { Simulasi } from '../komponen/Simulasi';
 import { TombolWa } from '../komponen/Umum';
 import { TidakAda } from './TidakAda';
@@ -42,18 +42,19 @@ function Isi({ slug }: { slug: string }) {
   }, []);
 
   return (
-    <article className="produk" style={{ '--w': w.dasar, '--tua': w.tua, '--muda': w.muda, '--t': w.teks } as never}>
+    <article className="produk" style={{ '--w': w.tua, '--tua': w.tua, '--muda': w.muda, '--dasar': w.dasar, '--t': '#fff' } as never}>
       <motion.div className="kemajuan" style={{ scaleX: scrollYProgress }} aria-hidden="true" />
       <header className="produk-kepala">
         <div>
           <h1>{p.nama}</h1>
           <p className="janji">{p.janji}</p>
-          <p>{p.ringkas}</p>
-          <TombolWa className="tombol putih" pesan={`Halo, saya sedang membaca ${p.nama} di proteksikamu.id dan ingin bertanya.`}>Tanya tentang {p.nama}</TombolWa>
+          <TombolWa className="tombol" pesan={`Halo, saya sedang membaca ${p.nama} di proteksikamu.id dan ingin bertanya.`}>Tanya tentang {p.nama}</TombolWa>
           <p className="kecil">{p.jenis}. Prinsip {p.prinsip.toLowerCase()}. Diterbitkan oleh {p.penerbit}.</p>
         </div>
-        <motion.div initial={{ scale: 0.4, rotate: -90 }} animate={{ scale: 1, rotate: 0 }} transition={{ type: 'spring', stiffness: 60, damping: 13 }} className="produk-payung">
-          <PayungAtas aktif={p.slug} />
+        <motion.div initial={{ rotate: -4 }} animate={{ rotate: 2 }} transition={{ type: 'spring', stiffness: 90, damping: 9 }} className="produk-chat">
+          <Avatar slug={p.slug} />
+          <p className="balon aku">Ini buat apa sih?</p>
+          <p className="balon kami">{p.ringkas}</p>
         </motion.div>
       </header>
       <div className="produk-badan">
@@ -64,8 +65,8 @@ function Isi({ slug }: { slug: string }) {
           <section id="cocok" className="cocok">
             <h2>Cocok untuk siapa</h2>
             <div>
-              <div><h3>Cocok bila Anda</h3><ul className="ya">{p.cocok.map((x) => <li key={x}>{x}</li>)}</ul></div>
-              <div><h3>Kurang cocok bila Anda</h3><ul className="tidak">{p.kurangCocok.map((x) => <li key={x}>{x}</li>)}</ul></div>
+              <div><h3>Cocok bila kamu</h3><ul className="ya">{p.cocok.map((x) => <li key={x}>{x}</li>)}</ul></div>
+              <div><h3>Kurang cocok bila kamu</h3><ul className="tidak">{p.kurangCocok.map((x) => <li key={x}>{x}</li>)}</ul></div>
             </div>
           </section>
           <section id="manfaat">
@@ -84,7 +85,7 @@ function Isi({ slug }: { slug: string }) {
           </section>
           <section id="tanya">
             <h2>Tanya jawab</h2>
-            {p.tanya.map((x) => <details key={x.t}><summary>{x.t}</summary><p>{x.j}</p></details>)}
+            {p.tanya.map((x) => <details key={x.t}><summary>{x.t}</summary><p className="balon kami">{x.j}</p></details>)}
           </section>
           <aside className="catatan">
             <p>Ringkasan ini disusun dari {p.sumber}. Yang mengikat adalah polis. Baca RIPLAY Umum dan RIPLAY Personal sebelum memutuskan.</p>
@@ -92,7 +93,7 @@ function Isi({ slug }: { slug: string }) {
           </aside>
           <nav className="lain" aria-label="Produk lain">
             <h2>Lihat produk lainnya</h2>
-            <ul>{lain.map((x) => <li key={x.slug} style={{ '--w': warna[x.slug].dasar } as never}><Link to={`/produk/${x.slug}`}><strong>{x.nama}</strong><span>{x.untuk}</span></Link></li>)}</ul>
+            <ul>{lain.map((x) => <li key={x.slug}><Link to={`/produk/${x.slug}`}><Avatar slug={x.slug} /><span><strong>{x.untuk}</strong><small>{x.nama}</small></span></Link></li>)}</ul>
           </nav>
         </div>
       </div>

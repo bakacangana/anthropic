@@ -36,7 +36,7 @@ export function rekomendasi(j: Jawaban): Hasil {
     if (!cocok)
       catatan.push('Belum ada produk syariah di situs ini untuk kebutuhan itu. Tanyakan pilihan syariah lainnya kepada saya.');
     if (j.kesehatan === 'belum' && j.khawatir !== 'sakit')
-      catatan.push('Anda belum punya jaminan kesehatan. Tanyakan pilihan kesehatan syariah, atau pastikan BPJS Kesehatan Anda aktif.');
+      catatan.push('Kamu belum punya jaminan kesehatan. Tanyakan pilihan kesehatan syariah, atau pastikan BPJS Kesehatan kamu aktif.');
   } else {
     utama = produkUntuk[j.khawatir];
     if (j.kesehatan === 'belum' && utama !== 'preferred-medical') pendamping = 'preferred-medical';
@@ -44,7 +44,7 @@ export function rekomendasi(j: Jawaban): Hasil {
   }
 
   if (j.kesehatan === 'belum' && j.prinsip === 'bebas')
-    catatan.push('Anda belum punya jaminan kesehatan. Biasanya ini dibereskan lebih dulu, termasuk mengaktifkan BPJS Kesehatan.');
+    catatan.push('Kamu belum punya jaminan kesehatan. Biasanya ini dibereskan lebih dulu, termasuk mengaktifkan BPJS Kesehatan.');
   if (j.lama === 'pendek' && [utama, pendamping].some((s) => s && s !== 'preferred-medical'))
     catatan.push('Produk ini dirancang untuk jangka panjang. Berhenti di tahun-tahun awal bisa membuat sebagian besar uang tidak kembali.');
   return { utama, pendamping, catatan };

@@ -24,7 +24,7 @@ export function Bandingkan() {
         {produk.map((p) => {
           const ada = pilih.includes(p.slug);
           return (
-            <label key={p.slug} style={{ '--w': warna[p.slug].dasar, '--t': warna[p.slug].teks } as never}>
+            <label key={p.slug} style={{ '--w': warna[p.slug].dasar } as never}>
               <input type="checkbox" checked={ada} disabled={ada ? pilih.length <= 2 : pilih.length >= 3} onChange={() => ubah(p.slug)} />{p.nama}
             </label>
           );

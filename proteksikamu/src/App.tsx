@@ -9,7 +9,7 @@ import { HalamanProduk } from './halaman/HalamanProduk';
 import { Kamus } from './halaman/Kamus';
 import { Kuis } from './halaman/Kuis';
 import { TidakAda } from './halaman/TidakAda';
-import { Lambang } from './komponen/Payung';
+import { Lambang } from './komponen/Gambar';
 import { TombolWa } from './komponen/Umum';
 import { meta } from './meta';
 

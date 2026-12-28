@@ -30,7 +30,7 @@ function Tagihan() {
         <motion.i className="belah-allianz" animate={{ flexGrow: allianz / tagihan }} initial={false} transition={pegas} />
       </div>
       <dl className="hasil" aria-live="polite">
-        <div><dt><i className="belah-anda" />Anda bayar</dt><dd>{rupiah(anda)}</dd></div>
+        <div><dt><i className="belah-anda" />Kamu bayar</dt><dd>{rupiah(anda)}</dd></div>
         <div><dt><i className="belah-allianz" />Allianz bayar</dt><dd>{rupiah(allianz)}</dd></div>
       </dl>
       <p className="kecil">Dihitung untuk klaim pertama di tahun polis itu, bila seluruh tagihan disetujui. Singapura, Hong Kong, Jepang, dan Australia hanya ada di Plan Premier.</p>
