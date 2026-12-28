@@ -8,13 +8,12 @@
 
 **Isi yang disetujui**
 1. Pembuka: obrolan "Grup Keluarga". Pilih kekhawatiran, dapat penjelasan, tanya lanjutan, produk, dan tombol WhatsApp.
-   Lalu rekap umur 20 sampai 65: tanggungan, pertanyaan, dan produk yang masih menerima umur itu.
-2. Perjalanan hidup usia 25 sampai 60 yang bergerak saat digulir.
+2. Rekap umur 20 sampai 65: tanggungan, pertanyaan, dan produk yang masih menerima umur itu.
 3. Lima halaman produk: manfaat, simulasi dari contoh resmi, biaya, pengecualian, tanya jawab.
 4. Kuis, perbandingan, kamus istilah.
 5. Profil agen dan tombol konsultasi yang selalu terlihat, dengan pesan WhatsApp terisi otomatis.
 
-**Pendekatan.** WhatsApp dipilih (tanpa data pribadi tersimpan) dibanding formulir (butuh database, persetujuan, kebijakan privasi). Teknis: React + Vite dengan HTML statis per halaman agar terbaca Google. Motion untuk animasi antarmuka, Two.js untuk hujan. Remotion untuk video, menyusul.
+**Pendekatan.** WhatsApp dipilih (tanpa data pribadi tersimpan) dibanding formulir (butuh database, persetujuan, kebijakan privasi). Teknis: React + Vite dengan HTML statis per halaman agar terbaca Google. Motion untuk animasi antarmuka. Remotion untuk video, menyusul.
 
 **Aturan isi.** Sumber data: `docs/data/produk-allianz.md`. Persentase Hasanah Cash dan santunan meninggal Plan Lite tidak ditayangkan. Tanpa logo Allianz sebelum ada izin.
 
