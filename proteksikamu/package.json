@@ -8,7 +8,8 @@
     "build": "tsc --noEmit && vite build && vite build --ssr src/entry-server.tsx --outDir dist-ssr && node scripts/prerender.mjs",
     "preview": "vite preview",
     "test": "vitest run",
-    "cek-rilis": "vitest run --config vitest.rilis.config.ts"
+    "cek-rilis": "vitest run --config vitest.rilis.config.ts",
+    "demo": "node scripts/demo.mjs"
   },
   "dependencies": {
     "@fontsource-variable/plus-jakarta-sans": "^6.0.1",
