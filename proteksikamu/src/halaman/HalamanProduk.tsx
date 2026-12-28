@@ -91,7 +91,7 @@ function Isi({ slug }: { slug: string }) {
             {p.slug === 'smartlink-protection-life' && <p>SmartLink Protection Life adalah produk asuransi yang dikaitkan dengan investasi. Komponen investasinya mengandung risiko. Kinerja masa lalu tidak mencerminkan kinerja masa datang.</p>}
           </aside>
           <nav className="lain" aria-label="Produk lain">
-            <h2>Lihat juring lainnya</h2>
+            <h2>Lihat produk lainnya</h2>
             <ul>{lain.map((x) => <li key={x.slug} style={{ '--w': warna[x.slug].dasar } as never}><Link to={`/produk/${x.slug}`}><strong>{x.nama}</strong><span>{x.untuk}</span></Link></li>)}</ul>
           </nav>
         </div>

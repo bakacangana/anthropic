@@ -79,7 +79,7 @@ function LimaJuring() {
     <section className="juring" id="produk" aria-labelledby="judul-produk">
       <PayungAtas aktif={aktif} pilih={setAktif} className="juring-payung" />
       <div>
-        <h2 id="judul-produk">Satu payung, lima juring</h2>
+        <h2 id="judul-produk">Satu payung, lima perlindungan</h2>
         <p className="pengantar">Setiap produk menahan hujan yang berbeda. Tidak semua orang butuh kelimanya.</p>
         <ul>
           {produk.map((p) => (
