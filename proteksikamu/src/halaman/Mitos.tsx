@@ -2,6 +2,7 @@ import { useEffect, useRef, useState } from 'react';
 import { AnimatePresence, motion, useMotionValue, useTransform } from 'motion/react';
 import { komentar, mitos } from '../data/mitos';
 import { kartuSkor } from '../lib/gambar';
+import { Oren } from '../komponen/Oren';
 import { TombolWa } from '../komponen/Umum';
 
 export function Mitos() {
@@ -25,6 +26,7 @@ export function Mitos() {
       <h1>Mitos atau fakta?</h1>
       <p>Geser kartunya. Ke kiri kalau mitos, ke kanan kalau fakta.</p>
       <div className="tumpukan">
+        <Oren suasana={jawab === null ? 'biasa' : jawab === m.fakta ? 'senang' : 'salah'} />
         <i /><i />
         <AnimatePresence mode="popLayout" initial={false}>
           <Kartu key={ke} nomor={ke} jawab={jawab} pilih={pilih} />
@@ -71,12 +73,13 @@ function Kartu({ nomor, jawab, pilih, ref }: { nomor: number; jawab: boolean | n
 
 function Hasil({ skor, ulang }: { skor: number; ulang: () => void }) {
   const [kabar, setKabar] = useState('');
+  const oren = useRef<HTMLDivElement>(null);
   const judul = useRef<HTMLHeadingElement>(null);
   useEffect(() => { window.scrollTo({ top: 0, behavior: 'instant' }); judul.current?.focus({ preventScroll: true }); }, []);
   const bagikan = async () => {
     setKabar('Menyiapkan gambar');
     try {
-      const file = await kartuSkor(skor, mitos.length, komentar(skor));
+      const file = await kartuSkor(skor, mitos.length, komentar(skor), oren.current?.querySelector('svg'));
       if (navigator.canShare?.({ files: [file] })) {
         await navigator.share({ files: [file] });
         setKabar('');
@@ -93,6 +96,7 @@ function Hasil({ skor, ulang }: { skor: number; ulang: () => void }) {
   return (
     <section className="sempit mitos">
       <h1 ref={judul} tabIndex={-1}>{komentar(skor)}</h1>
+      <div ref={oren} className="oren-skor"><Oren suasana={skor >= 5 ? 'senang' : 'sapa'} /></div>
       <motion.p className="skor" initial={{ scale: 0.3, rotate: -25 }} animate={{ scale: 1, rotate: -3 }} transition={{ type: 'spring', stiffness: 200, damping: 11 }}>
         <strong>{skor}/{mitos.length}</strong>tebakan benar
       </motion.p>

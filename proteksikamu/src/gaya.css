@@ -57,7 +57,7 @@ main:focus, h1:focus, h2:focus { outline: none; }
 .pembuka { display: grid; grid-template-columns: minmax(0, 1.08fr) minmax(0, 1fr); gap: 3rem; padding: 0 var(--tepi); background: var(--lila); overflow: hidden; }
 .pembuka-judul { display: grid; gap: 1.5rem; align-content: center; padding: 2rem 0 5rem; }
 .pembuka-judul p:not(.kecil) { font-size: 1.3125rem; font-weight: 600; max-width: 32ch; }
-.hp { display: flex; flex-direction: column; width: min(31rem, 100%); height: min(46rem, calc(100svh - 5rem)); min-height: 36rem; justify-self: center; margin: 0.5rem 0 -1.5rem; background: var(--krem); border: 4px solid var(--tinta); border-radius: 2.5rem; overflow: hidden; }
+.hp { display: flex; flex-direction: column; width: min(31rem, 100%); height: min(44rem, calc(100svh - 11.5rem)); min-height: 34rem; margin: 0 0 -1.5rem; background: var(--krem); border: 4px solid var(--tinta); border-radius: 2.5rem; overflow: hidden; }
 .hp-atas { display: flex; align-items: center; gap: 0.8rem; padding: 0.9rem 1.5rem; background: var(--tomat); border-bottom: 4px solid var(--tinta); font-weight: 800; font-size: 1.125rem; }
 .hp-isi { flex: 1; min-height: 0; overflow-y: auto; display: grid; align-content: start; gap: 0.7rem; padding: 1.25rem; overscroll-behavior: contain; }
 .hp-isi:focus-visible { outline-offset: -5px; box-shadow: none; }
@@ -111,6 +111,24 @@ details[open] .balon { transform-origin: 0 0; animation: muncul 0.35s cubic-bezi
 .kuis-opsi button:nth-child(2), .kuis-produk + .kuis-produk { animation-delay: 80ms; }
 .kuis-opsi button:nth-child(3) { animation-delay: 160ms; }
 .kuis-opsi button:nth-child(4) { animation-delay: 240ms; }
+
+/* Oren */
+.oren { display: block; width: 100%; height: auto; overflow: visible; }
+.oren-ekor { transform-origin: 285px 350px; animation: ekor 2.4s infinite ease-in-out; }
+@keyframes ekor { 0%, 100% { transform: rotate(-8deg); } 50% { transform: rotate(13deg); } }
+.oren-kedip { transform-origin: 200px 158px; animation: kedip 4.2s infinite; }
+.oren-telinga { transition: transform 0.25s; }
+.oren-lambai { transform-origin: 112px 296px; animation: lambai 0.9s infinite ease-in-out; }
+@keyframes lambai { 0%, 100% { transform: rotate(-12deg); } 50% { transform: rotate(18deg); } }
+.hp-luar { position: relative; width: min(31rem, 100%); justify-self: center; padding-top: 7rem; }
+.oren-duduk { position: absolute; z-index: 1; top: 0; left: 5.5rem; right: 0; display: flex; align-items: center; gap: 1.25rem; height: 7.6rem; pointer-events: none; }
+.oren-duduk button { flex: none; width: 8rem; padding: 0; border: 0; background: none; border-radius: 2rem; pointer-events: auto; }
+.oren-duduk .balon { max-width: 100%; background: var(--krem); border: 3px solid var(--tinta); transform-origin: 0 100%; }
+.oren-apung { position: absolute; left: 45%; width: 9rem; z-index: -1; transform: translateY(-94%); }
+.oren-saldo { display: none; }
+.tumpukan > .oren { position: absolute; width: 7rem; right: 1.5rem; bottom: calc(100% - 1.1rem); }
+.oren-skor { width: 8.5rem; margin-bottom: -2.4rem; }
+.oren-hilang { width: 10rem; }
 
 /* Baris masuk mengikuti gulir. Peramban yang belum mendukung langsung menampilkannya. */
 @supports (animation-timeline: view()) {
@@ -285,7 +303,7 @@ thead th { border-top: 0; border-bottom: 8px solid transparent; font-size: 1.125
 
 /* Mitos atau fakta */
 .mitos { justify-items: center; text-align: center; overflow-x: clip; }
-.tumpukan { position: relative; width: min(24rem, 86vw); height: 24rem; margin: 0.75rem 0; }
+.tumpukan { position: relative; width: min(24rem, 86vw); height: 22rem; margin: 5.5rem 0 0.75rem; }
 .tumpukan > i { position: absolute; inset: 0; border: 4px solid var(--tinta); border-radius: 2rem; background: var(--lila); transform: rotate(5deg); }
 .tumpukan > i + i { background: var(--tomat); transform: rotate(-4deg); }
 .kartu-geser { position: absolute; inset: 0; width: 100%; height: 100%; cursor: grab; user-select: none; perspective: 1200px; }
@@ -332,7 +350,16 @@ thead th { border-top: 0; border-bottom: 8px solid transparent; font-size: 1.125
   .tagihan .kecil { order: 2; }
   .mitos { padding-top: 1.25rem; gap: 0.75rem; }
   .mitos h1 { font-size: clamp(2rem, 9.6vw, 3.5rem); }
-  .tumpukan { height: min(22rem, 48svh); margin: 0.9rem 0; }
+  .tumpukan { height: min(22rem, 43svh); margin: 3.6rem 0 0.9rem; }
+  .tumpukan > .oren { width: 5.2rem; }
+  .hp-luar { padding-top: 1.5rem; }
+  .oren-duduk { top: -3.6rem; left: 0; right: 0.75rem; height: 5.6rem; flex-direction: row-reverse; gap: 0.5rem; }
+  .oren-duduk button { width: 5.9rem; }
+  .oren-duduk .balon { font-size: 0.9375rem; padding: 0.5rem 0.9rem; border-radius: 1.2rem 1.2rem 0.3rem 1.2rem; transform-origin: 100% 100%; }
+  .pembuka-judul .kecil { max-width: 66%; }
+  .oren-apung { display: none; }
+  .saldo { position: relative; width: 100%; }
+  .oren-saldo { display: block; position: absolute; right: 0; bottom: -0.4rem; width: 5rem; }
   .muka { padding: 1.25rem; }
   .belakang > strong { font-size: 2.5rem; }
   .belakang > p { font-size: 1.0625rem; line-height: 1.4; }
@@ -345,6 +372,13 @@ thead th { border-top: 0; border-bottom: 8px solid transparent; font-size: 1.125
   .agen .siapkan { flex: none; }
   .agen img { width: min(16rem, 70%); }
   .daftar > div { grid-template-columns: minmax(0, 1fr); }
+}
+@media (min-width: 861px) and (max-height: 820px) {
+  .mitos { padding-top: 1.5rem; gap: 0.75rem; }
+  .mitos h1 { font-size: 2.75rem; }
+  .tumpukan { height: 17rem; margin-top: 4.5rem; }
+  .skor { padding: 0.5rem 3rem 1rem; }
+  .skor strong { font-size: 7rem; }
 }
 @media (max-width: 560px) {
   .kepala { flex-direction: column; align-items: stretch; gap: 0; padding-top: 0.6rem; padding-bottom: 0; }

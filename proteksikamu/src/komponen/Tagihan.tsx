@@ -1,5 +1,6 @@
 import { useEffect, useLayoutEffect, useRef, useState } from 'react';
 import { motion, useMotionValueEvent, useScroll, useSpring, useTransform } from 'motion/react';
+import { Oren, type Suasana } from './Oren';
 import { sisaSetelah, TABUNGAN, tagihan } from '../data/tagihan';
 
 const rp = (n: number) => `Rp${(Math.max(0, Math.round(n / 100_000)) * 100_000).toLocaleString('id-ID')}`;
@@ -28,15 +29,29 @@ export function Tagihan() {
   useMotionValueEvent(scrollYProgress, 'change', (p) => { if (hidup) setTiba(hitung(p)); });
   useEffect(() => { sisa.set(sisaSetelah(tiba)); }, [tiba, sisa]);
 
+  // Tiap tagihan datang Oren terlonjak, lalu lemas kalau tabungan sudah habis.
+  const [kaget, setKaget] = useState(false);
+  const lalu = useRef(tiba);
+  useEffect(() => {
+    const bertambah = tiba > lalu.current;
+    lalu.current = tiba;
+    if (!bertambah) { setKaget(false); return; }
+    setKaget(true);
+    const t = setTimeout(() => setKaget(false), 700);
+    return () => clearTimeout(t);
+  }, [tiba]);
+  const suasana: Suasana = kaget ? 'kaget' : tiba === AKHIR ? 'lemas' : tiba ? 'tenang' : 'senang';
+
   return (
     <section ref={bagian} className={hidup ? 'tagihan hidup' : 'tagihan'} aria-labelledby="judul-tagihan">
       <div className="tagihan-layar">
         <motion.div className="cairan" style={{ top: surut }} aria-hidden="true">
           <svg viewBox="0 0 1200 40" preserveAspectRatio="none"><path d="M0 20q75-26 150 0t150 0 150 0 150 0 150 0 150 0 150 0 150 0V40H0Z" /></svg>
         </motion.div>
+        <motion.div className="oren-apung" style={{ top: surut }}><Oren suasana={suasana} /></motion.div>
         <div className="tagihan-teks">
           <h2 id="judul-tagihan">Tagihan nggak nunggu kamu sembuh</h2>
-          <p className="saldo"><span>Sisa tabungan</span><motion.strong aria-hidden="true">{teks}</motion.strong><span className="sr">Dari {rp(TABUNGAN)} menjadi {rp(0)}</span></p>
+          <p className="saldo"><span>Sisa tabungan</span><motion.strong aria-hidden="true">{teks}</motion.strong><span className="sr">Dari {rp(TABUNGAN)} menjadi {rp(0)}</span><Oren suasana={suasana} className="oren-saldo" /></p>
           <motion.p className="balon kami" initial={false} animate={tiba === AKHIR ? { opacity: 1, scale: 1, y: 0 } : { opacity: 0, scale: 0.7, y: 16 }} style={{ originX: 0, originY: 1 }} transition={{ type: 'spring', stiffness: 320, damping: 20 }}>
             Asuransi nggak bisa mencegah sakit. Yang bisa dibantu itu tagihannya, sesuai polis.
           </motion.p>

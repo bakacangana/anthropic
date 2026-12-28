@@ -4,6 +4,7 @@ import { pembuka, topik, type Pesan } from '../data/obrolan';
 import { cariProduk } from '../data/produk';
 import { sebutan, type Khawatir } from '../lib/kuis';
 import { Avatar, Lambang } from './Gambar';
+import { OrenBicara } from './Oren';
 import { TombolWa } from './Umum';
 import { Tautan } from '../lib/pindah';
 
@@ -60,6 +61,8 @@ export function Obrolan() {
   };
 
   return (
+    <div className="hp-luar">
+    <OrenBicara suasana={pilih === 'kritis' || pilih === 'meninggal' ? 'tenang' : 'biasa'} />
     <motion.div className="hp" style={{ rotateX, rotateY, transformPerspective: 1100 }} initial={false} animate={{ rotate: pilih ? 0 : 2.5 }} transition={{ type: 'spring', stiffness: 120, damping: 14 }}>
       <div className="hp-atas"><Lambang /><span>Grup Keluarga</span></div>
       <div className="hp-isi" ref={kotak} tabIndex={0} role="log" aria-label="Obrolan contoh Grup Keluarga">
@@ -91,5 +94,6 @@ export function Obrolan() {
         {t && pilih && <TombolWa className="tombol penuh" pesan={`Halo, saya dari proteksikamu.id. Saya memikirkan ${sebutan[pilih]} dan ingin tahu tentang ${cariProduk(t.slug)!.nama}.`}>Lanjut ngobrol di WhatsApp</TombolWa>}
       </div>
     </motion.div>
+    </div>
   );
 }

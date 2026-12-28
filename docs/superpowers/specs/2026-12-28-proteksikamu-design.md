@@ -22,3 +22,5 @@
 **Gerak.** Chat pembuka mengetik sendiri; HP menoleh ke kursor; cerita gulir "Tagihan nggak nunggu kamu sembuh" (angka contoh di `src/data/tagihan.ts`); foto profil produk terbang ke halaman produk. Semua berhenti bila pengunjung memilih gerak minimal, dan isi tetap terbaca tanpa JavaScript.
 
 **Fitur tambahan.** `/hitung`: berapa lama keluarga bertahan tanpa gaji, hitungan kasar tanpa inflasi. `/mitos`: delapan kartu geser, skor bisa dibagikan sebagai gambar Story. Semuanya dihitung di perangkat pengunjung.
+
+**Tokoh.** Oren, kucing oren nekat (`src/komponen/Oren.tsx`), satu-satunya tokoh. Ada di beranda, cerita tagihan, permainan mitos, gambar Story, dan halaman tidak ditemukan. Tidak dipasang di halaman produk. Saat topik sakit berat atau meninggal ia tenang dan tidak bercanda.
