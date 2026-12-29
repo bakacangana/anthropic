@@ -26,3 +26,5 @@ Menyiapkannya:
 3. Di komputer sendiri, ketiganya ditulis di `.env` (contohnya `.env.contoh`). Di hosting, tulis di pengaturan environment variables.
 
 Yang dicatat: halaman, asal, kota, jenis perangkat, lama baca, dan fitur yang dipakai. Alamat IP tidak disimpan, tidak ada cookie untuk pengunjung, dan kode pengunjung berganti tiap hari. Nilai yang boleh dicatat dibatasi oleh `server/aturan.js`. Kalau menambah halaman, tambahkan juga di sana.
+
+Tautan media sosial di footer diatur di `/admin`, bagian Sosmed, dan tersimpan di tabel `pengaturan`. Aturan tautan yang diterima ada di `server/sosmed-aturan.js`.

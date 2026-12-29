@@ -352,6 +352,10 @@ thead th { border-top: 0; border-bottom: 8px solid transparent; font-size: 1.125
 .kaki > div:first-child { display: grid; gap: 1rem; align-content: start; }
 .kaki h2 { font: 800 1.0625rem/1.4 'Figtree Variable', sans-serif; letter-spacing: 0; margin-bottom: 0.5rem; }
 .kaki li a { display: inline-block; padding: 0.4rem 0; }
+.sosmed { display: flex; flex-wrap: wrap; gap: 0.6rem; margin-top: 0.5rem; }
+.sosmed li > span, .kaki .sosmed li > a { display: grid; place-items: center; width: 3rem; height: 3rem; padding: 0; border-radius: 1.1rem 1.1rem 1.1rem 0.3rem; background: var(--krem); color: var(--tinta); transition: background 0.2s; }
+.sosmed svg { width: 1.375rem; height: 1.375rem; fill: currentColor; }
+.kaki .sosmed li > a:hover, .kaki .sosmed li > a:focus-visible { background: var(--kuning); }
 
 @media (max-width: 860px) {
   .pembuka { grid-template-columns: minmax(0, 1fr); gap: 1.25rem; }

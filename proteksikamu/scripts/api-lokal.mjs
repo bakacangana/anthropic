@@ -6,7 +6,7 @@ export function apiLokal() {
     for (const [k, v] of Object.entries(loadEnv('development', process.cwd(), ''))) process.env[k] ??= v;
     server.middlewares.use('/api', async (req, res) => {
       const url = new URL(req.originalUrl, `http://${req.headers.host}`);
-      const nama = /^\/api\/(catat|masuk|statistik|langsung)$/.exec(url.pathname)?.[1];
+      const nama = /^\/api\/(catat|masuk|statistik|langsung|sosmed)$/.exec(url.pathname)?.[1];
       const tangani = nama && (await import(new URL(`../api/${nama}.js`, import.meta.url).href))[req.method];
       if (!tangani) { res.statusCode = nama ? 405 : 404; return res.end(); }
       const bagian = [];

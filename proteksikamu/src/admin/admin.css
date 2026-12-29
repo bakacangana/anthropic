@@ -124,7 +124,29 @@
 .adm-masuk input[aria-invalid=true] + p { color: #a32108; }
 .adm-tunggu .oren { width: 10rem; }
 
+.sosmed-adm { display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr); gap: clamp(1.5rem, 5vw, 5rem); align-items: start; }
+.sosmed-adm form { display: grid; gap: 1.1rem; }
+.sosmed-adm h1 { font-size: clamp(2rem, 3.6vw, 3rem); }
+.sosmed-baris { display: grid; grid-template-columns: 3rem minmax(0, 1fr); gap: 0.2rem 1rem; }
+.sosmed-baris > i { grid-row: 2; display: grid; place-items: center; width: 3rem; height: 3rem; border-radius: 1.1rem 1.1rem 1.1rem 0.3rem; background: var(--lila-muda); color: var(--redup); transition: background 0.25s, color 0.25s; }
+.sosmed-baris.isi > i { background: var(--tinta); color: #fff; }
+.sosmed-baris svg { width: 1.375rem; height: 1.375rem; fill: currentColor; }
+.sosmed-baris label, .sosmed-baris small { grid-column: 2; }
+.sosmed-baris label { font-weight: 700; }
+.sosmed-baris input { width: 100%; min-height: 3rem; padding: 0 1rem; background: #fff; border: 3px solid var(--tinta); border-radius: 1rem; }
+.sosmed-baris input { scroll-margin: 10rem 0 7rem; }
+.sosmed-baris input::placeholder { color: #6f678c; }
+.sosmed-baris input[aria-invalid=true] { border-color: #a32108; }
+.sosmed-baris small { font-size: 0.875rem; color: var(--redup); overflow-wrap: anywhere; }
+.sosmed-baris small.galat { color: #a32108; font-weight: 700; }
+.sosmed-simpan { position: sticky; bottom: 0; display: flex; flex-wrap: wrap; align-items: center; gap: 0.5rem 1.25rem; padding: 0.9rem 0; background: var(--krem); font-weight: 600; }
+.sosmed-simpan .galat { color: #a32108; }
+.sosmed-lihat { position: sticky; top: 6rem; display: grid; gap: 0.9rem; }
+.sosmed-lihat > div { display: grid; align-content: start; gap: 0.75rem; min-height: 13rem; padding: 2rem; border-radius: 2rem 2rem 2rem 0.4rem; background: var(--tinta); color: #fff; }
+
 @media (max-width: 860px) {
+  .sosmed-adm { grid-template-columns: minmax(0, 1fr); }
+  .sosmed-lihat { position: static; }
   .dua, .kpi { grid-template-columns: minmax(0, 1fr); }
   .kpi { grid-template-columns: repeat(2, minmax(0, 1fr)); row-gap: 1.75rem; }
   .kpi > div:nth-child(odd) { padding-left: 0; border: 0; }
@@ -137,6 +159,7 @@
   .adm-atas .merek { font-size: 1.375rem; }
 }
 @media (max-width: 560px) {
+  .adm-atas nav a { padding: 0.55rem 0.2rem; font-size: 0.9375rem; }
   .adm-saring fieldset { width: 100%; }
   .adm-saring label { flex: 1; padding: 0.5rem 0.25rem; text-align: center; }
   .corong ol { grid-template-columns: 1fr 1fr; gap: 1rem; }

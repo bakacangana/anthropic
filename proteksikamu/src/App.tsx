@@ -11,12 +11,14 @@ import { Kuis } from './halaman/Kuis';
 import { Mitos } from './halaman/Mitos';
 import { TidakAda } from './halaman/TidakAda';
 import { Lambang } from './komponen/Gambar';
+import { SosmedKaki } from './komponen/Sosmed';
 import { TombolWa } from './komponen/Umum';
+import type { DaftarSosmed } from '../server/sosmed-aturan.js';
 import { meta } from './meta';
 import { catatHalaman } from './lib/catat';
 import { Tautan, tandaiSiap } from './lib/pindah';
 
-export function App() {
+export function App({ sosmed }: { sosmed?: DaftarSosmed }) {
   const { pathname, hash } = useLocation();
   const utama = useRef<HTMLElement>(null);
   const pertama = useRef(true);
@@ -65,6 +67,7 @@ export function App() {
         <div>
           <p className="merek"><Lambang />proteksikamu</p>
           <p>Produk diterbitkan oleh PT Asuransi Allianz Life Indonesia dan PT Asuransi Allianz Life Syariah Indonesia, yang berizin dan diawasi oleh Otoritas Jasa Keuangan.</p>
+          <SosmedKaki contoh={sosmed} />
         </div>
         <nav aria-label="Semua produk"><h2>Produk</h2><ul>{produk.map((x) => <li key={x.slug}><Tautan to={`/produk/${x.slug}`}>{x.nama}</Tautan></li>)}<li><Tautan to="/bandingkan">Bandingkan produk</Tautan></li></ul></nav>
         <div>

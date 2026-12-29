@@ -10,6 +10,7 @@ create table if not exists kejadian (
 create index if not exists kejadian_waktu on kejadian (waktu);
 create index if not exists kejadian_pengunjung on kejadian (pengunjung, waktu);
 create table if not exists garam (hari date primary key, nilai text not null);
+create table if not exists pengaturan (kunci text primary key, nilai jsonb not null);
 create table if not exists gagal_masuk (alamat text not null, waktu timestamptz not null default now());
 create index if not exists gagal_masuk_alamat on gagal_masuk (alamat, waktu);
 `;

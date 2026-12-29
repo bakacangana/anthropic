@@ -5,6 +5,8 @@ import { HALAMAN, namaSumber, perangkat, robot } from './aturan.js';
 import { catat, lupakanGaram } from './catat.js';
 import { pakaiDb, tanya } from './db.js';
 import { acakSandi, keluar, masuk } from './masuk.js';
+import { bacaSosmed, simpanSosmed } from './sosmed.js';
+import { rapikan } from './sosmed-aturan.js';
 import { hitungLangsung, hitungStatistik, langsung, statistik } from './statistik.js';
 
 const HP = 'Mozilla/5.0 (iPhone) Mobile Safari';
@@ -116,4 +118,35 @@ it('tetap jalan saat database masih kosong', async () => {
   const s = await hitungStatistik(30);
   expect(s.kini).toEqual({ pengunjung: 0, lihat: 0, wa: 0, baca: 0 });
   expect(s.deret).toHaveLength(30);
+});
+
+it('merapikan username dan tautan media sosial', () => {
+  const r = (k, x) => rapikan(k, x).url ?? rapikan(k, x).galat ?? null;
+  expect(r('instagram', ' @budi.asuransi ')).toBe('https://www.instagram.com/budi.asuransi');
+  expect(r('tiktok', 'budi')).toBe('https://www.tiktok.com/@budi');
+  expect(r('linkedin', 'budi-s')).toBe('https://www.linkedin.com/in/budi-s');
+  expect(r('instagram', 'http://instagram.com/budi/?igsh=abc#x')).toBe('https://instagram.com/budi');
+  expect(r('tiktok', 'vt.tiktok.com/ZS123/')).toBe('https://vt.tiktok.com/ZS123');
+  expect(r('facebook', 'https://web.facebook.com/profile.php?id=1000123&ref=x')).toBe('https://web.facebook.com/profile.php?id=1000123');
+  expect(r('x', '')).toBeNull();
+  for (const [k, x] of [['instagram', 'https://jahat.com/instagram.com'], ['instagram', 'https://instagram.com.jahat.com/a'], ['instagram', 'https://instagram.com@jahat.com/a'], ['instagram', 'javascript:alert(1)//instagram.com/a'],
+    ['instagram', 'https://tiktok.com/@budi'], ['instagram', 'instagram.com'], ['youtube', 'youtube.com/@budi%zz'], ['facebook', 'Budi Santoso'], ['x', `https://x.com/${'a'.repeat(400)}`]]) expect(rapikan(k, x), x).toHaveProperty('galat');
+});
+
+it('tautan media sosial dibaca umum, diubah hanya oleh admin', async () => {
+  const baca = async () => (await (await bacaSosmed(minta('sosmed'))).json()).sosmed;
+  const simpan = (isi, kepala) => simpanSosmed(minta('sosmed', { isi, ...kepala }, 'PUT'));
+  expect(await baca()).toEqual({});
+  expect((await simpan({ instagram: 'jahat' })).status).toBe(401);
+  const cookie = (await masuk(minta('masuk', { isi: { sandi: 'kucing-oren-nekat' } }))).headers.get('set-cookie').split(';')[0];
+  expect((await simpan({ instagram: 'jahat' }, { cookie, origin: 'https://jahat.com' })).status).toBe(403);
+  expect((await simpan({ instagram: '@budi', tiktok: 'budi', lain: 'x' }, { cookie })).status).toBe(200);
+  const isi = { instagram: 'https://www.instagram.com/budi', tiktok: 'https://www.tiktok.com/@budi' };
+  expect(await baca()).toEqual(isi);
+  const salah = await simpan({ instagram: 'https://jahat.com/a' }, { cookie });
+  expect([salah.status, Object.keys((await salah.json()).kolom)]).toEqual([400, ['instagram']]);
+  expect((await simpan('bukan json', { cookie })).status).toBe(400);
+  expect(await baca()).toEqual(isi);
+  expect((await simpan({}, { cookie })).status).toBe(200);
+  expect(await baca()).toEqual({});
 });

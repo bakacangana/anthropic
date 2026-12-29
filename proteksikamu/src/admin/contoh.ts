@@ -1,3 +1,4 @@
+import type { DaftarSosmed } from '../../server/sosmed-aturan.js';
 import { produk } from '../data/produk';
 import { daftarRute } from '../meta';
 import type { Ambil, Hari, Kejadian, Statistik, Titik } from './data';
@@ -52,8 +53,11 @@ const KOTA = ['Jakarta', 'Bandung', 'Surabaya', null, 'Medan', 'Bekasi', 'Semara
 const buat = (umur: number): Kejadian => { const i = nomor++; const [jenis, halaman, nilai] = RAGAM[(i * 5) % RAGAM.length]; return { id: i, waktu: new Date(Date.now() - umur).toISOString(), jenis, halaman, nilai, kota: KOTA[i % KOTA.length], sumber: 'Instagram' }; };
 let terbaru = Array.from({ length: 8 }, (_, i) => buat((8 - i) * 95_000)).reverse();
 
+let sosmed: DaftarSosmed = { instagram: 'https://www.instagram.com/namaakunmu', tiktok: 'https://www.tiktok.com/@namaakunmu' };
+
 export const dariContoh: Ambil = {
   statistik: async (hari) => { await new Promise((ok) => setTimeout(ok, 250)); return statistik(hari); },
   langsung: async () => { terbaru = [buat(0), ...terbaru].slice(0, 12); return { daring: 3 + (nomor % 4), terbaru }; },
   masuk: async () => {}, keluar: async () => {},
+  sosmed: async () => sosmed, simpanSosmed: async (isi) => { await new Promise((ok) => setTimeout(ok, 400)); return (sosmed = isi); },
 };

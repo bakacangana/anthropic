@@ -1,13 +1,15 @@
 import { useCallback, useEffect, useRef, useState, type FormEvent, type ReactNode } from 'react';
 import { AnimatePresence, motion, MotionConfig } from 'motion/react';
+import type { DaftarSosmed } from '../../server/sosmed-aturan.js';
 import { cariProduk, type Slug } from '../data/produk';
 import { Avatar, Lambang } from '../komponen/Gambar';
 import { Oren, type Suasana } from '../komponen/Oren';
 import { angka, catatanOren, ceritakan, lama, namaHalaman, namaTopik, PerluMasuk, persen, sejak, tanggal, unduhCsv, type Ambil, type Hari, type Langsung, type Statistik } from './data';
+import { Sosmed } from './Sosmed';
 import { Alat, Batang, Corong, Naik, Ombak, Padat, pegas, Percikan } from './Grafik';
 
 const RENTANG: [Hari, string][] = [[1, 'Hari ini'], [7, '7 hari'], [30, '30 hari'], [90, '90 hari']];
-const LAYAR = { ringkasan: 'Ringkasan', isi: 'Isi situs', pengunjung: 'Pengunjung' } as const;
+const LAYAR = { ringkasan: 'Ringkasan', isi: 'Isi situs', pengunjung: 'Pengunjung', sosmed: 'Sosmed' } as const;
 type Layar = keyof typeof LAYAR;
 const layarAwal = (): Layar => { const h = location.hash.slice(1); return h in LAYAR ? (h as Layar) : 'ringkasan'; };
 
@@ -47,7 +49,7 @@ export function Admin({ ambil, contoh = false }: { ambil: Ambil; contoh?: boolea
   return (
     <MotionConfig reducedMotion="user">
       {perluMasuk ? <Masuk masuk={async (s) => { await ambil.masuk(s); await muat(hari); }} />
-        : data ? <Papan {...{ data, hari, setHari, langsung, memuat, galat, contoh }} ulang={() => muat(hari)} keluar={async () => { await ambil.keluar(); setData(null); setPerluMasuk(true); }} />
+        : data ? <Papan {...{ data, hari, setHari, langsung, memuat, galat, contoh, ambil }} ulang={() => muat(hari)} keluar={async () => { await ambil.keluar(); setData(null); setPerluMasuk(true); }} />
           : <main className="adm-tunggu"><Oren suasana={galat ? 'lemas' : 'biasa'} /><p role="status">{galat || 'Sebentar, Oren lagi ngitung.'}</p>{galat && <button className="tombol" type="button" onClick={() => muat(hari)}>Coba lagi</button>}</main>}
     </MotionConfig>
   );
@@ -79,10 +81,11 @@ function Masuk({ masuk }: { masuk: (sandi: string) => Promise<void> }) {
   );
 }
 
-function Papan({ data: s, hari, setHari, langsung, memuat, galat, contoh, ulang, keluar }: {
-  data: Statistik; hari: Hari; setHari: (h: Hari) => void; langsung: Langsung | null; memuat: boolean; galat: string; contoh: boolean; ulang: () => void; keluar: () => void;
+function Papan({ ambil, data: s, hari, setHari, langsung, memuat, galat, contoh, ulang, keluar }: {
+  ambil: Ambil; data: Statistik; hari: Hari; setHari: (h: Hari) => void; langsung: Langsung | null; memuat: boolean; galat: string; contoh: boolean; ulang: () => void; keluar: () => void;
 }) {
   const [layar, setLayar] = useState<Layar>(layarAwal);
+  const [draf, setDraf] = useState<DaftarSosmed | null>(null);
   const [kabar, setKabar] = useState(false);
   useEffect(() => { const f = () => setLayar(layarAwal()); addEventListener('hashchange', f); return () => removeEventListener('hashchange', f); }, []);
   return (
@@ -99,17 +102,17 @@ function Papan({ data: s, hari, setHari, langsung, memuat, galat, contoh, ulang,
         {!contoh && <button type="button" className="tautan" onClick={keluar}>Keluar</button>}
       </header>
       <main data-layar={layar}>
-        <div className="adm-saring">
+        {layar !== 'sosmed' && <div className="adm-saring">
           <fieldset><legend className="sr">Rentang waktu</legend>
             {RENTANG.map(([h, teks]) => <label key={h}><input type="radio" name="rentang" checked={h === hari} onChange={() => setHari(h)} />{h === hari && <motion.i layoutId="rentang" transition={pegas} />}<span>{teks}</span></label>)}
           </fieldset>
           <button type="button" className="tombol garis" onClick={() => (contoh ? setKabar(true) : unduhCsv(s))}>Unduh Excel (CSV)</button>
           {kabar && <p role="status">Unduhan aktif di situs asli.</p>}
           {galat && <p role="alert">{galat} <button type="button" className="tautan" onClick={ulang}>Coba lagi</button></p>}
-        </div>
+        </div>}
         <AnimatePresence mode="wait" initial={false}>
           <motion.div key={layar} className="adm-isi" aria-busy={memuat} initial={{ opacity: 0, y: 24 }} animate={{ opacity: memuat && s.hari !== hari ? 0.55 : 1, y: 0 }} exit={{ opacity: 0, y: -16 }} transition={{ duration: 0.22 }}>
-            {layar === 'ringkasan' ? <Ringkasan s={s} langsung={langsung} /> : layar === 'isi' ? <IsiSitus s={s} /> : <Pengunjung s={s} />}
+            {layar === 'ringkasan' ? <Ringkasan s={s} langsung={langsung} /> : layar === 'isi' ? <IsiSitus s={s} /> : layar === 'pengunjung' ? <Pengunjung s={s} /> : <Sosmed {...{ ambil, contoh, draf, setDraf }} />}
           </motion.div>
         </AnimatePresence>
       </main>

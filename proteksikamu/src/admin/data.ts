@@ -1,3 +1,4 @@
+import type { DaftarSosmed } from '../../server/sosmed-aturan.js';
 import { cariProduk } from '../data/produk';
 import { BUKAN_PENGUNJUNG } from '../lib/catat';
 import type { Khawatir } from '../lib/kuis';
@@ -24,6 +25,8 @@ export interface Ambil {
   langsung(): Promise<Langsung>;
   masuk(sandi: string): Promise<void>;
   keluar(): Promise<void>;
+  sosmed(): Promise<DaftarSosmed>;
+  simpanSosmed(isi: DaftarSosmed): Promise<DaftarSosmed>;
 }
 
 export class PerluMasuk extends Error {}
@@ -43,6 +46,8 @@ export const dariServer: Ambil = {
     try { localStorage.setItem(BUKAN_PENGUNJUNG, '1'); } catch { /* penyimpanan diblokir */ }
   },
   keluar: async () => { await minta('masuk', { method: 'DELETE' }); },
+  sosmed: async () => (await minta<{ sosmed: DaftarSosmed }>('sosmed')).sosmed,
+  simpanSosmed: async (isi) => (await minta<{ sosmed: DaftarSosmed }>('sosmed', { method: 'PUT', body: JSON.stringify(isi) })).sosmed,
 };
 
 export const angka = (n: number) => Math.round(n).toLocaleString('id-ID');
