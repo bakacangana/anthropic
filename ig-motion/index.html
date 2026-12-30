@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<title>Reels: Proteksi itu soal prioritas</title>
+<style>
+  :root { --blue:#003781; --blue2:#0050b3; --sky:#e8f0fb; --ink:#0b1b33; --warm:#ffb703; --red:#e63946; }
+  * { box-sizing:border-box; margin:0; padding:0; }
+  html,body { width:1080px; height:1920px; overflow:hidden; background:var(--sky); font-family:"Inter",sans-serif; color:var(--ink); }
+  #stage { position:relative; width:1080px; height:1920px; overflow:hidden; }
+  .scene { position:absolute; inset:0; opacity:0; }
+  .big { font-family:"Inter Display","Inter",sans-serif; font-weight:800; letter-spacing:-0.03em; line-height:1.02; }
+  .pad { position:absolute; left:90px; right:90px; }
+  .ugc { position:absolute; border-radius:44px; overflow:hidden; background:#cfd9e8; box-shadow:0 30px 80px rgba(0,30,80,.25); }
+  .ugc video { width:100%; height:100%; object-fit:cover; display:block; }
+  .ugc .ph { position:absolute; inset:0; display:flex; flex-direction:column; align-items:center; justify-content:center; gap:18px;
+             background:repeating-linear-gradient(135deg,#d6e0ee 0 28px,#cbd6e6 28px 56px); color:#4a5d7a; font-weight:700; font-size:34px; text-align:center; padding:40px; }
+  .ugc .ph b { font-size:26px; font-weight:600; opacity:.8; }
+  .rec { position:absolute; top:28px; left:28px; display:flex; align-items:center; gap:10px; color:#fff; font-weight:700; font-size:26px; text-shadow:0 2px 6px rgba(0,0,0,.4); }
+  .rec i { width:16px; height:16px; border-radius:50%; background:var(--red); display:block; }
+  .tag { display:inline-block; background:var(--blue); color:#fff; font-weight:700; font-size:34px; padding:14px 26px; border-radius:999px; }
+  .row { display:flex; justify-content:space-between; align-items:center; background:#fff; border-radius:28px; padding:30px 38px; font-size:44px; font-weight:600; margin-bottom:22px; box-shadow:0 10px 30px rgba(0,30,80,.08); }
+  .row span:last-child { font-weight:800; color:var(--blue); }
+  .note { font-size:26px; color:#5a6b85; font-weight:500; }
+  .sub { position:absolute; left:70px; right:70px; bottom:250px; text-align:center; }
+  .sub span { display:inline; background:rgba(11,27,51,.88); color:#fff; font-size:46px; font-weight:700; line-height:1.55; padding:6px 18px; border-radius:14px; box-decoration-break:clone; -webkit-box-decoration-break:clone; }
+  .handle { position:absolute; bottom:110px; left:0; right:0; text-align:center; font-weight:700; font-size:34px; color:var(--blue); }
+  #progress { position:absolute; top:0; left:0; height:10px; background:var(--blue); }
+</style>
+</head>
+<body>
+<div id="stage">
+  <div id="progress"></div>
+
+  <!-- S1 hook -->
+  <section class="scene" id="s1">
+    <div class="ugc" id="u1" style="left:90px; right:90px; top:170px; height:860px;">
+      <video id="v1" muted playsinline preload="auto"></video>
+      <div class="ph">KLIP UGC 1<br><b>Selfie cam: kamu pegang es kopi,<br>ngomong "tiap hari harus ngopi"</b></div>
+      <div class="rec"><i></i>REC</div>
+    </div>
+    <div class="pad" style="top:1080px;">
+      <div class="big" style="font-size:84px;">Kopi kamu sebulan</div>
+      <div class="big" id="c1" style="font-size:150px; color:var(--blue); margin-top:10px;">Rp 0</div>
+      <div class="note" style="margin-top:14px;">*ilustrasi: Rp 50 rb × 30 hari</div>
+    </div>
+  </section>
+
+  <!-- S2 list -->
+  <section class="scene" id="s2">
+    <div class="pad" style="top:200px;">
+      <div class="tag">Pengeluaran "kecil" sebulan</div>
+      <div style="margin-top:50px;">
+        <div class="row" id="r1"><span>☕ Kopi</span><span>Rp 1,5 jt</span></div>
+        <div class="row" id="r2"><span>🛵 Ojol & jajan</span><span>Rp 600 rb</span></div>
+        <div class="row" id="r3"><span>📺 Streaming</span><span>Rp 150 rb</span></div>
+        <div class="row" id="r4"><span>🛒 Checkout tengah malam</span><span>Rp ???</span></div>
+      </div>
+      <div class="note" style="margin-top:6px;">*angka ilustrasi</div>
+      <div class="big" id="s2t" style="font-size:96px; margin-top:80px;">Semua <span style="color:var(--blue)">bisa</span>.<br>Rutin. Tiap bulan.</div>
+    </div>
+  </section>
+
+  <!-- S3 family turn -->
+  <section class="scene" id="s3" style="background:var(--ink);">
+    <div class="ugc" id="u3" style="left:0; right:0; top:0; height:1920px; border-radius:0;">
+      <video id="v3" muted playsinline preload="auto"></video>
+      <div class="ph" style="background:repeating-linear-gradient(135deg,#1d2d48 0 28px,#22344f 28px 56px); color:#9fb3d1;">KLIP UGC 2<br><b>Momen keluarga di rumah:<br>makan bareng / anak main / orang tua tertawa</b></div>
+    </div>
+    <div style="position:absolute; inset:0; background:linear-gradient(180deg,rgba(0,0,0,0) 40%,rgba(0,20,50,.85) 100%);"></div>
+    <div class="pad" style="bottom:520px;">
+      <div class="big" id="s3a" style="font-size:96px; color:#fff;">Tapi kalau besok<br>yang sakit…</div>
+      <div class="big" id="s3b" style="font-size:120px; color:var(--warm); margin-top:20px;"></div>
+    </div>
+  </section>
+
+  <!-- S4 savings drain -->
+  <section class="scene" id="s4">
+    <div class="pad" style="top:260px;">
+      <div class="big" style="font-size:88px;">Tabungan<br>bertahun-tahun…</div>
+      <div style="margin-top:80px; background:#fff; border-radius:40px; padding:50px; box-shadow:0 20px 50px rgba(0,30,80,.1);">
+        <div style="display:flex; justify-content:space-between; font-size:38px; font-weight:700;"><span>🏦 Tabungan keluarga</span><span id="pct">100%</span></div>
+        <div style="margin-top:30px; height:90px; background:#e3e9f3; border-radius:999px; overflow:hidden;">
+          <div id="bar" style="height:100%; width:100%; background:var(--blue); border-radius:999px;"></div>
+        </div>
+        <div id="hosp" style="margin-top:36px; font-size:40px; font-weight:700; color:var(--red);">🏥 Biaya rawat inap</div>
+      </div>
+      <div class="big" id="s4t" style="font-size:96px; margin-top:90px;">…bisa habis dalam<br><span style="color:var(--red)">hitungan hari.</span></div>
+    </div>
+  </section>
+
+  <!-- S5 resolution + CTA -->
+  <section class="scene" id="s5">
+    <div class="ugc" id="u5" style="left:90px; right:90px; top:150px; height:820px;">
+      <video id="v5" muted playsinline preload="auto"></video>
+      <div class="ph">KLIP UGC 3<br><b>Momen hangat: pelukan keluarga /<br>gandengan tangan / cium kening anak</b></div>
+    </div>
+    <div class="pad" style="top:1030px;">
+      <div class="big" id="s5a" style="font-size:92px;">Proteksi itu bukan<br>soal mahal.</div>
+      <div class="big" id="s5b" style="font-size:118px; color:var(--blue); margin-top:14px;">Soal prioritas.</div>
+      <div id="cta" style="margin-top:46px;"><span class="tag" style="font-size:38px;">🔖 Save &amp; tag orang tersayangmu</span></div>
+    </div>
+    <div class="handle">@allianzsyariahcare</div>
+  </section>
+
+  <div class="sub" id="sub"><span id="subt"></span></div>
+</div>
+
+<script>
+const FPS = 30, DUR = 22;
+const clamp=(x,a=0,b=1)=>Math.min(b,Math.max(a,x));
+const ease=t=>1-Math.pow(1-clamp(t),3);
+const easeIO=t=>{t=clamp(t);return t<.5?4*t*t*t:1-Math.pow(-2*t+2,3)/2};
+const prog=(t,a,b)=>clamp((t-a)/(b-a));
+const $=id=>document.getElementById(id);
+const rp=n=>'Rp '+Math.round(n).toLocaleString('id-ID');
+// scene windows [start,end]
+const S={s1:[0,3.2],s2:[3.2,8.4],s3:[8.4,13.2],s4:[13.2,17.4],s5:[17.4,22]};
+// subtitles (for silent viewers / voiceover script)
+const SUBS=[[0.2,3.1,'Kopi tiap hari? Wajib dong.'],[3.3,8.3,'Yang "kecil-kecil" ini rutin kita bayar tiap bulan.'],
+  [8.5,13.1,'Tapi pernah kepikiran: kalau yang sakit orang tersayang?'],[13.3,17.3,'Tabungan bertahun-tahun bisa habis begitu saja.'],
+  [17.5,21.9,'Proteksi itu soal prioritas. Mulai dari sekarang.']];
+const WHO=['ayah?','ibu?','anak?','kamu?'];
+
+function sceneAlpha(t,[a,b]){ const fi=prog(t,a,a+.35), fo=1-prog(t,b-.3,b); return (b>=DUR?fi:Math.min(fi,fo)); }
+function rise(el,t,a,d=.5,dist=60){ const p=ease(prog(t,a,a+d)); el.style.opacity=p; el.style.transform=`translateY(${(1-p)*dist}px)`; }
+
+window.render = async function(t){
+  for(const k in S){ const al=sceneAlpha(t,S[k]); $(k).style.opacity=(t>=S[k][0]-.01&&t<=S[k][1]+.01)?al:0; }
+  $('progress').style.width=(t/DUR*1080)+'px';
+  // S1
+  { const p=easeIO(prog(t,.6,2.4)); $('c1').textContent=rp(1500000*p);
+    const z=1+.06*prog(t,0,3.2); $('u1').style.transform=`scale(${z})`; rise($('u1'),t,0,.45,80); $('u1').style.transform+=` scale(${z})`; }
+  // S2
+  ['r1','r2','r3','r4'].forEach((id,i)=>{ const el=$(id); const p=ease(prog(t,3.5+i*.45,3.5+i*.45+.45)); el.style.opacity=p; el.style.transform=`translateX(${(1-p)*-120}px)`; });
+  rise($('s2t'),t,5.8,.55);
+  // S3
+  rise($('s3a'),t,8.8,.6);
+  { const i=Math.floor(clamp((t-10.2)/.7,0,3.99)); const el=$('s3b'); el.textContent=t<10.2?'':WHO[i];
+    const loc=((t-10.2)%.7)/.7; el.style.transform=`scale(${t<10.2?1:1+.25*(1-ease(loc*3))})`; el.style.transformOrigin='left center'; }
+  { const z=1.12-.12*prog(t,8.4,13.2); $('u3').style.transform=`scale(${z})`; }
+  // S4
+  { const p=easeIO(prog(t,14.4,16.6)); const v=100-92*p; $('bar').style.width=v+'%'; $('pct').textContent=Math.round(v)+'%';
+    $('bar').style.background=v<40?'var(--red)':'var(--blue)'; const sh=p>0&&p<1?Math.sin(t*70)*6*(1-p):0; $('bar').parentElement.style.transform=`translateX(${sh}px)`;
+    rise($('hosp'),t,14.2,.4,30); rise($('s4t'),t,15.6,.5); }
+  // S5
+  rise($('u5'),t,17.5,.6,80); rise($('s5a'),t,18.2,.5); rise($('s5b'),t,19.0,.5);
+  { const p=ease(prog(t,20.0,20.5)); $('cta').style.opacity=p; $('cta').style.transform=`scale(${.8+.2*p})`; }
+  // subs
+  const s=SUBS.find(([a,b])=>t>=a&&t<=b); $('subt').textContent=s?s[2]:''; $('sub').style.opacity=s?1:0;
+  // UGC clips: seek if a file is loaded
+  const seeks=[]; for(const [vid,sc] of [['v1','s1'],['v3','s3'],['v5','s5']]){ const v=$(vid); if(v.dataset.ok){ const lt=Math.max(0,t-S[sc][0]); const target=lt%Math.max(.1,v.duration-.05);
+      if(Math.abs(v.currentTime-target)>.001){ seeks.push(new Promise(r=>{v.onseeked=r; v.currentTime=target;})); } } }
+  await Promise.all(seeks);
+};
+window.loadUGC = async function(){
+  const files={v1:'ugc/1.mp4',v3:'ugc/2.mp4',v5:'ugc/3.mp4'};
+  await Promise.all(Object.entries(files).map(([id,src])=>new Promise(r=>{ const v=$(id); v.onloadeddata=()=>{v.dataset.ok=1; v.nextElementSibling.style.display='none'; r();}; v.onerror=()=>r(); v.src=src; })));
+};
+window.DUR=DUR; window.FPS=FPS;
+</script>
+</body>
+</html>
