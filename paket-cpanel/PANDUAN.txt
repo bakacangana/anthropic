@@ -1,0 +1,44 @@
+PAKET PROTEKSIKAMU.MY.ID UNTUK CPANEL
+
+1-situs.zip    Situs publik, siap diunggah. Tidak butuh Node.js atau database.
+2-backend.zip  Kode server untuk login admin, statistik, dan Sosmed.
+               BELUM bisa langsung dijalankan di cPanel, lihat bagian B.
+
+A. SITUS PUBLIK
+Kebutuhan: Apache atau LiteSpeed dengan .htaccess (mod_rewrite), dan SSL.
+1. Cadangkan isi folder domain yang sekarang, termasuk .htaccess.
+2. Unggah 1-situs.zip ke folder utama domain (Document Root), lalu Extract.
+   Harus di folder utama domain, tidak bisa di subfolder.
+   Kalau sudah ada .htaccess, gabungkan isinya, jangan ditimpa.
+3. Di File Manager, nyalakan "Show Hidden Files" agar .htaccess terlihat.
+4. Pasang SSL (AutoSSL) dan nyalakan Force HTTPS Redirect.
+5. Coba buka /, /hitung, /produk/critical-plus, dan alamat yang salah.
+
+Selama backend belum terpasang: kunjungan tidak tercatat, ikon media sosial
+tidak muncul, dan /admin hanya menampilkan pesan kesalahan.
+
+B. BACKEND
+Kebutuhan:
+- Node.js lewat menu "Setup Node.js App". Versi 20 atau lebih baru disarankan.
+- PostgreSQL 10 atau lebih baru. MySQL/MariaDB TIDAK bisa dipakai.
+  Database luar juga bisa, asal hosting mengizinkan koneksi keluar.
+- Pengguna database harus boleh membuat tabel. Tabel dibuat otomatis.
+- Paket "pg", dipasang dengan npm install di hosting.
+- Simpan di luar folder publik. Jangan diekstrak ke public_html.
+
+Variabel yang diisi di pengaturan aplikasi Node.js:
+  DATABASE_URL    postgres://pengguna:sandi@alamat:5432/namadatabase
+  ADMIN_SANDI     dibuat dengan: npm run sandi
+  ADMIN_RAHASIA   dibuat dengan: npm run sandi
+
+Yang masih kurang:
+- Berkas penghubung (app.js) antara Node.js di cPanel dan folder api/.
+  Alamat /api/ harus tetap berada di domain yang sama dengan situs.
+- Pembacaan alamat IP disesuaikan dengan hosting, supaya batas percobaan
+  login tidak bisa diakali.
+- Data kota berasal dari Vercel, jadi akan kosong di cPanel.
+
+C. SEBELUM TAYANG
+- Nama dan nomor lisensi agen belum diisi. Karena itu semua halaman masih
+  meminta Google untuk tidak menampilkannya (noindex).
+- Mengisinya, dan mengganti domain di kode asli, perlu build ulang.
